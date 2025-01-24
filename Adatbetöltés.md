@@ -48,3 +48,50 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
         - google_data_downloader.py
 
 ## Implementációs diagram magyarázata
+
+Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+
+A projekt során két munkafüzet készült, mindegyikhez külön adatbetöltő osztály tartozik: `TimeseriesDataLoader` és `WinterTickDataloader`.
+
+Mindkét adatbetöltő osztály munkafüzetben való futtatásra lett elkészítve. Példakód az adatok betöltésére:
+
+```python
+from nlhs_tick_data_hungary.data.data_loading.winter_tick.winter_tick_dataloader import WinterTickDataloader
+
+winter_tick_dataloader = WinterTickDataloader()
+winter_tick_data = winter_tick_dataloader.run()
+print(winter_tick_data)
+
+```
+
+Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `dictionary`-vel tér vissza. Ezek a következőképpen néznek ki:
+
+- TimeseriesDataloader:
+    - `lyme_data`:
+        - `lyme_data_year`:
+        - `lyme_data_month`:
+    - `rainfall_data`:
+        - `piliscsaba`:
+        - `pilisszentkereszt`:
+    - `pilis_tick_data`: 
+        - `monthly_data`:
+        - `regular_data`:
+- WinterTickDataloader:
+    - `every_bacteria`: Az összes baktériumot tartalmazó adattábla
+    - `removed_catch_all`: Csak azokat a baktériumokat tartalmmazza, aminek a nevében nincs "catch-all"
+    - `group_1`: csak az 1-es csoportban lévő baktériumokat tartalmazó adattábla (lsd.: Baktériumcsoportok)
+    - `group_2`:
+    - `group_3`:
+    
+
+
+
+# Függelék
+
+## Baktériumcsoportok:
+
+- 1-es csoport:
+
+- 2-es csoport:
+
+- 3-as csoport:
