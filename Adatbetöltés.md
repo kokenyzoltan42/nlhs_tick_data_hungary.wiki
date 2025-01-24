@@ -115,6 +115,19 @@ Az `AdjustIndices` osztálynak szintén 4 metódusa van:
 - `run`: először futtatja a `remove_reds`, majd a `basic_adjustment` és a `monthly_period_adjustment` metódusokat. Két visszatérési értéke a `basic_adjustment` és a `monthly_period_adjustment` visszatérési értéke (két `pd.DataFrame`).
 
 
+
+
+### Télikullancsos adatok betöltése
+
+A `WinterTickDataloader` osztálynak 3 metódusa van:
+- `load_raw_data`: Példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a télikullancsos adattábla. Visszatérési értéke egy db `pd.DataFrame`.
+- `preprocess_data`: Példányosítja a `WinterTickDataPreprocessor` osztályt, ami a feldolgozza a nyers adattáblát, majd különböző csoportokra bontja. Visszatérési egy `dictionary`.
+- `run`: először futtatja a `load_raw_data`, majd a `preprocessor_data` metódusokat. Visszatérési értéke megegyezik a `preprocess_data` metóduséval.
+
+A `WinterTickDataPreprocessor` osztálynak két metódusa van (ÁTGONDOLNI!!!):
+- `adjusting_df`: Helyrehozza az indexeket, oszlopokat. Visszatérési értek egy `pd.DataFrame`
+- `divide_to_groups`: A javított adattáblát felbontja 5 további adattáblára: Az egyiken az összes baktérium szerepel (semmi változás), a másodikon 
+
 # Függelék
 
 ## Baktériumcsoportok:
