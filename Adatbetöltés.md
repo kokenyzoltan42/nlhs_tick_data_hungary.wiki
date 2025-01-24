@@ -32,19 +32,19 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
     - data_loading:
         - timeseries_related:
             - lyme_dataloader.py
-            - rainfall_dataloader.py
             - pilis_tick_dataloader.py
+            - rainfall_dataloader.py
         - winter_tick:
             - winter_tick_dataloader.py
     - data_preprocessing:
         - pilis:
-            - pilis_tick_data_preprocessor.py
-            - adjust_indices.py
             - adjust_columns.py
+            - adjust_indices.py
+            - pilis_tick_data_preprocessor.py
         - winter_tick:
             - winter_tick_data_preprocessor.py
     - utils:
-        - google_data_downloader.py
         - assisting_methods.py
+        - google_data_downloader.py
 
 ## Implementációs diagram magyarázata
