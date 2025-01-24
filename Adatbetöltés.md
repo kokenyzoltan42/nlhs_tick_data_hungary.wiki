@@ -94,17 +94,25 @@ Az idősorok elemzéséhez szükséges adatokat a `TimeseriesDataloader` osztál
 A `LymeDataloader` és a `RainfallDataloader` osztályok példányosítják a `GoogleDataDownloader` osztályt, aminek segítségével Google Drive-ról betöltik a megfelelő `.csv` fájlokat a `load_lyme_data` és a `load_rainfall_data` nevű metódusok segítségével. A `load_lyme_data` 2 db (évi, havi felbontás), a `load_rainfall_data` 4 db (Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) `pd.Series`-el tér vissza.
 Az adatok betöltése után az adatok feldolgozásra kerülnek a `process_lyme_data` és a `process_rainfall_data` metódusokban. A csapadékmennyiséggel kapcsolatos adatok esetén ugyebár mindkét helyszínhez (Piliscsaba és Pilisszentkereszt) két-két idősor tartozik, ezeket a feldolgozás során összefűzzük (így egy-egy idősorunk lesz Piliscsabához és Pilisszentkereszthez). (KIEGÉSZÍTENI RUN-AL ÉS VISSZATÉRÉSI ÉRTÉKKEL)
 
-A `PilisTickDataloader` osztálynak három metódusa van:
+A `PilisTickDataloader` osztálynak 3 metódusa van:
 - `load_raw_data`: Ez a függvény példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a Pilis környékén gyűjtött kullancsok idősora (egy darab `pd.DataFrame` formájában).
 - `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozára kerül a (Google Sheet-ből) betöltött adat. Két `pd.DataFrame`-el tér vissza. (erről részletesebben a `PilisTickDataPreprocessor` osztálynál)
 - `run`: futtatja a `load_raw_data`, majd a `preprocess_data` metódust. Visszatérési értéke egy dictionary, amiben a `preprocess_data` két visszatérési értéke szerepel
 
-A `PilisTickDataPreprocessor` osztálynak csak a `run` metódusa van, ami példányosítja először az `AdjustColumns`, majda z `AdjustIndices` osztályt.
-Az `AdjustColumns`-nek 4 metódusa van:
+A `PilisTickDataPreprocessor` osztálynak csak a `run` metódusa van, ami példányosítja először az `AdjustColumns`, majd az `AdjustIndices` osztályt.
+FILL_MISSING_DATA!!!
+
+Az `AdjustColumns` osztálynak 4 metódusa van:
 - `rename_unnamed_columns`: A betöltés során egyes oszlopok nevei hibásan töltődnek be (pl.: `Unnamed: 0`), ezen oszlopok neveit javítja ki ez a metódus
 - `split_min_max`: Egyes oszlopoknál ("T (°C)" és "RH(%)") megjelenhet két érték is (kötőjellel elválasztva), ezért ezeket az oszlopokat két további oszlopra bontjuk (az egyikbe kisebbik a másikba a nagyobbik kerül)
 - `split_temps_and_rhs`: Az előbb említett két oszlopot további két-két oszlopra bontja a `splot_min_max` metódus segítségével (pl.: "Min - RH(%)" és "Max - RH(%)")
 - `run`: futtatja először a `rename_unnamed_columns` metódust, majd a `split_temps_and_rhs`. Végül visszatér egy darab `pd.DataFrame`-mel. 
+
+Az `AdjustIndices` osztálynak szintén 4 metódusa van:
+- `remove_reds`: eltávolítja azokat az adatokat, amik piros színnel vannak megjelölve a Google Sheet-ben (manuálisan vannak megadva az indexek)
+- `basic_adjustment`: Beállítja indexként a "Gyűjtési dátum" neveetű oszlopot. Visszatérési értéke egy `pd.DataFrame`
+- `monthly_period_adjustment`: Az adatokat havi szinten aggragálja. Egy-egy hónap esetén előfordul, hogy kétszer lett felvéve adat. Ekkor az előbb felvitt adatot az előző hónaphoz rendeli ez a metódus (az utóbb feltöltött adat marad ugyanannál a hónapnál). Vannak azonban olyan hónapok, amikor kettőnél több alkalommal lett felvéve adat. Ekkor az ehhez a hónaphoz tartozó adatokat összeadjuk. Visszatérési értéke egy `pd.DataFrame`
+- `run`: először futtatja a `remove_reds`, majd a `basic_adjustment` és a `monthly_period_adjustment` metódusokat. Két visszatérési értéke a `basic_adjustment` és a `monthly_period_adjustment` visszatérési értéke (két `pd.DataFrame`).
 
 
 # Függelék
