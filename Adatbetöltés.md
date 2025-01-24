@@ -47,9 +47,8 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
         - assisting_methods.py
         - google_data_downloader.py
 
-## Implementációs diagram magyarázata
 
-Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+## Adatok és lekérdezésük
 
 A projekt során két munkafüzet készült, mindegyikhez külön adatbetöltő osztály tartozik: `TimeseriesDataLoader` és `WinterTickDataloader`.
 
@@ -84,6 +83,21 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
     - `group_3`: csak az 3-as csoportban lévő baktériumokat tartalmazó adattábla (lsd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok))
     
 
+## Implementációs diagram magyarázata
+
+Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+
+### Idősorelemzéshez szükséges adatok betöltése
+
+Az idősorok elemzéséhez szükséges adatokat a `TimeseriesDataloader` osztály `run` metódusa gyűjti össze és tölti be (?). A `run` mertódusban a következő osztályok kerülnek példányosításra: `LymeDataloader`, `RainfallDataloader` és `PilisTickDataloader`. Mindegyik osztálynak van egy `run` metódusa, ami meghívódik a konstruktorban (tehát a példányosításkor megtörténik az adatok betöltése, és feldolgozása).
+
+A `LymeDataloader` és a `RainfallDataloader` osztályok példányosítják a `GoogleDataDownloader` osztályt, aminek segítségével Google Drive-ról betöltik a megfelelő `.csv` fájlokat a `load_lyme_data` és a `load_rainfall_data` nevű metódusok segítségével. A `load_lyme_data` 2 db (évi, havi felbontás), a `load_rainfall_data` 4 db (Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) `pd.Series`-el tér vissza.
+Az adatok betöltése után az adatok feldolgozásra kerülnek a `process_lyme_data` és a `process_rainfall_data` metódusokban. A csapadékmennyiséggel kapcsolatos adatok esetén ugyebár mindkét helyszínhez (Piliscsaba és Pilisszentkereszt) két-két idősor tartozik, ezeket a feldolgozás során összefűzzük (így egy-egy idősorunk lesz Piliscsabához és Pilisszentkereszthez). (KIEGÉSZÍTENI RUN-AL ÉS VISSZATÉRÉSI ÉRTÉKKEL)
+
+A `PilisTickDataloader` osztálynak három metódusa van:
+- `load_raw_data`: Ez a függvény példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a Pilis környékén gyűjtött kullancsok idősora (egy darab `pd.DataFrame` formájában).
+- `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozára kerül a (Google Sheet-ből) betöltött adat. Két `pd.DataFrame`-el tér vissza. (erről részletesebben a `PilisTickDataPreprocessor` osztálynál)
+- `run`: futtatja a `load_raw_data`, majd a `preprocess_data` metódust
 
 
 # Függelék
