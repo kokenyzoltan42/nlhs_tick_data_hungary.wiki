@@ -21,7 +21,30 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 
 # Implementációs diagram
 
+![dataloader_implementation_diagram drawio(4)](https://github.com/user-attachments/assets/c74dac47-f640-4dfd-8e3e-125d90d6607d)
 
+## Struktúra
 
+- data:
+    - configs:
+        - links.json
+        - lists.json
+    - data_loading:
+        - timeseries_related:
+            - lyme_dataloader.py
+            - rainfall_dataloader.py
+            - pilis_tick_dataloader.py
+        - winter_tick:
+            - winter_tick_dataloader.py
+    - data_preprocessing:
+        - pilis:
+            - pilis_tick_data_preprocessor.py
+            - adjust_indices.py
+            - adjust_columns.py
+        - winter_tick:
+            - winter_tick_data_preprocessor.py
+    - utils:
+        - google_data_downloader.py
+        - assisting_methods.py
 
-# Magyarázat
+## Implementációs diagram magyarázata
