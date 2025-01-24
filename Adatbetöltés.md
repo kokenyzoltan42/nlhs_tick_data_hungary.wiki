@@ -79,9 +79,9 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
 - WinterTickDataloader:
     - `every_bacteria`: Az összes baktériumot tartalmazó adattábla
     - `removed_catch_all`: Csak azokat a baktériumokat tartalmmazza, aminek a nevében nincs "catch-all"
-    - `group_1`: csak az 1-es csoportban lévő baktériumokat tartalmazó adattábla (lsd.: Baktériumcsoportok)
-    - `group_2`:
-    - `group_3`:
+    - `group_1`: csak az 1-es csoportban lévő baktériumokat tartalmazó adattábla (lsd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok))
+    - `group_2`: csak az 2-es csoportban lévő baktériumokat tartalmazó adattábla (lsd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok))
+    - `group_3`: csak az 3-as csoportban lévő baktériumokat tartalmazó adattábla (lsd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok))
     
 
 
