@@ -93,7 +93,7 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 Az idősorok elemzéséhez szükséges adatokat a `TimeseriesDataloader` osztály `run` metódusa gyűjti össze és tölti be (?). A `run` mertódusban a következő osztályok kerülnek példányosításra: `LymeDataloader`, `RainfallDataloader` és `PilisTickDataloader`. Mindegyik osztálynak van egy `run` metódusa, ami meghívódik a konstruktorban (tehát a példányosításkor megtörténik az adatok betöltése, és feldolgozása).
 
-A `LymeDataloader` és a `RainfallDataloader` osztályok példányosítják a `GoogleDataDownloader` osztályt, aminek segítségével Google Drive-ról betöltik a megfelelő `.csv` fájlokat a `load_lyme_data` és a `load_rainfall_data` nevű metódusok segítségével. A `load_lyme_data` 2 db (évi, havi felbontás), a `load_rainfall_data` 4 db (Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) `pd.Series`-el tér vissza.
+A `LymeDataloader` és a `RainfallDataloader` osztályok példányosítják a `GoogleDataDownloader` osztályt, aminek segítségével [Google Drive](https://drive.google.com/drive/folders/1-QY0ZyRbdkSUuw-nNk11cmHwRPJ6gkHp)-ról betöltik a megfelelő `.csv` fájlokat a `load_lyme_data` és a `load_rainfall_data` nevű metódusok segítségével. A `load_lyme_data` 2 db (évi, havi felbontás), a `load_rainfall_data` 4 db (Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) `pd.Series`-el tér vissza.
 Az adatok betöltése után az adatok feldolgozásra kerülnek a `process_lyme_data` és a `process_rainfall_data` metódusokban. A csapadékmennyiséggel kapcsolatos adatok esetén ugyebár mindkét helyszínhez (Piliscsaba és Pilisszentkereszt) két-két idősor tartozik, ezeket a feldolgozás során összefűzzük (így egy-egy idősorunk lesz Piliscsabához és Pilisszentkereszthez). (KIEGÉSZÍTENI RUN-AL ÉS VISSZATÉRÉSI ÉRTÉKKEL)
 
 A `PilisTickDataloader` osztálynak 3 metódusa van:
@@ -101,8 +101,9 @@ A `PilisTickDataloader` osztálynak 3 metódusa van:
 - `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozára kerül a (Google Sheet-ből) betöltött adat. Két `pd.DataFrame`-el tér vissza. (erről részletesebben a `PilisTickDataPreprocessor` osztálynál)
 - `run`: futtatja a `load_raw_data`, majd a `preprocess_data` metódust. Visszatérési értéke egy dictionary, amiben a `preprocess_data` két visszatérési értéke szerepel
 
-A `PilisTickDataPreprocessor` osztálynak csak a `run` metódusa van, ami példányosítja először az `AdjustColumns`, majd az `AdjustIndices` osztályt.
-FILL_MISSING_DATA!!!
+A `PilisTickDataPreprocessor` osztálynak két metódusa van:
+- `fill_missing_data`: Feltölti a hiányzó adatokat 0-val, vagy `NaN`-al.
+- `run`: példányosítj az `AdjustColumns`, majd meghívja a `fill_missing_data` metódust. Ezt követően pedig példányosítja a `AdjustIndices` osztályt. (Végül az `AdjustIndices` `run` metódusának visszatérési értékével tér vissza)
 
 Az `AdjustColumns` osztálynak 4 metódusa van:
 - `rename_unnamed_columns`: A betöltés során egyes oszlopok nevei hibásan töltődnek be (pl.: `Unnamed: 0`), ezen oszlopok neveit javítja ki ez a metódus
@@ -128,7 +129,13 @@ A `WinterTickDataloader` osztálynak 3 metódusa van:
 
 A `WinterTickDataPreprocessor` osztálynak 3 metódusa van:
 - `adjusting_df`: Helyrehozza az indexeket, oszlopokat. Visszatérési értek egy `pd.DataFrame`
-- `divide_to_groups`: A javított adattáblát felbontja 5 további adattáblára: Az egyiken az összes baktérium szerepel (semmi változás), a másodikon 
+- `divide_to_groups`: A javított adattáblát felbontja 5 további adattáblára (lásd: [Betöltött adatok struktúrája](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bet%C3%B6lt%C3%B6tt-adatok-strukt%C3%BAr%C3%A1ja))
+
+### Kiegészítés
+
+Az adatok [Google Drive](https://drive.google.com/drive/folders/1-QY0ZyRbdkSUuw-nNk11cmHwRPJ6gkHp)-ban vannak tárolva és az adatbetöltéshez sok linket használunk fel. Ezek a linkek a `config` mappán belül a `links.json` fájlban találhatóak (és innen töltődnek be).
+
+Továbbá például a télikullancson talált baktériumok csoportokra bontásához több, hosszú listára van szükségünk. Ezek a hosszabb listák a `config` mappában található `long_lists.json` fájlból kerülnek betöltésre. 
 
 # Függelék
 
