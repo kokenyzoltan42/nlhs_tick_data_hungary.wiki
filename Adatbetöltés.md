@@ -48,7 +48,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
         - google_data_downloader.py
 
 
-## Adatok és lekérdezésük
+## Adatok lekérdezése
 
 A projekt során két munkafüzet készült, mindegyikhez külön adatbetöltő osztály tartozik: `TimeseriesDataLoader` és `WinterTickDataloader`.
 
@@ -62,6 +62,8 @@ winter_tick_data = winter_tick_dataloader.run()
 print(winter_tick_data)
 
 ```
+
+## Betöltött adatok struktúrája
 
 Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `dictionary`-vel tér vissza. Ezek a következőképpen néznek ki:
 
@@ -124,7 +126,7 @@ A `WinterTickDataloader` osztálynak 3 metódusa van:
 - `preprocess_data`: Példányosítja a `WinterTickDataPreprocessor` osztályt, ami a feldolgozza a nyers adattáblát, majd különböző csoportokra bontja. Visszatérési egy `dictionary`.
 - `run`: először futtatja a `load_raw_data`, majd a `preprocessor_data` metódusokat. Visszatérési értéke megegyezik a `preprocess_data` metóduséval.
 
-A `WinterTickDataPreprocessor` osztálynak két metódusa van (ÁTGONDOLNI!!!):
+A `WinterTickDataPreprocessor` osztálynak 3 metódusa van:
 - `adjusting_df`: Helyrehozza az indexeket, oszlopokat. Visszatérési értek egy `pd.DataFrame`
 - `divide_to_groups`: A javított adattáblát felbontja 5 további adattáblára: Az egyiken az összes baktérium szerepel (semmi változás), a másodikon 
 
