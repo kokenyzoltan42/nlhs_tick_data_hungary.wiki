@@ -68,14 +68,14 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
 
 - TimeseriesDataloader:
     - `lyme_data`:
-        - `lyme_data_year`:
-        - `lyme_data_month`:
+        - `lyme_data_year`: Lyme-kóros megbetegedések évi felbontásban
+        - `lyme_data_month`: Lyme-kóros megbetegedések havi felbontásban
     - `rainfall_data`:
-        - `piliscsaba`:
-        - `pilisszentkereszt`:
+        - `piliscsaba`: Piliscsabán mért csapadékmennyiségek idősora
+        - `pilisszentkereszt`: Pilisszentkereszten mért csapadékmennyiségek idősora
     - `pilis_tick_data`: 
-        - `monthly_data`:
-        - `regular_data`:
+        - `monthly_data`: A Pilis környékén gyűjtött kullancsok idősora, havi felbontásban
+        - `regular_data`: A Pilis környékén gyűjtött kullancsok idősora, az indexek megegyeznek az eredeti táblázatban lévőkkel
 - WinterTickDataloader:
     - `every_bacteria`: Az összes baktériumot tartalmazó adattábla
     - `removed_catch_all`: Csak azokat a baktériumokat tartalmmazza, aminek a nevében nincs "catch-all"
@@ -91,7 +91,35 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
 ## Baktériumcsoportok:
 
 - 1-es csoport:
+    - Neoehrlichia mikurensis
+    - B.burgdorferi s.s.
+    - B.afzelii
+    - Babesia microti
+    - Rickettsia Catch-all (23-5s rRNA)
+    - Anaplasma phagocytophilum 1
+    - Rickettsia helvetica (16s rRNA)
+    - Rickettsia massiliae (16s rRNA)
+    - Rickettsia sp. (DnS14)/ raoultii (16s rRNA)
 
 - 2-es csoport:
+    - Lyme Borrelia catch-all (Rijpkema)
+    - Lyme Borrelia catch-all (Anna)
+    - Spotted Fever Group catch-all (23-5s rRNA)
+    - Rickettsia catch-all (16s rRNA)
+    - Theileria/Babesia catch-all
+    - Babesia catch-all 1
+    - Babesia catch-all 2
+    - Theileria catch-all
+    - Ehrlichia/Anaplasma catch-all
 
 - 3-as csoport:
+    - Lyme Borrelia catch-all (Rijpkema)
+    - Lyme Borrelia catch-all (Anna)
+    - Spotted Fever Group catch-all (23-5s rRNA)
+    - Rickettsia catch-all (16s rRNA)
+    - Babesia catch-all 1 
+    - Babesia catch-all 2
+    - Theileria catch-all
+    - Ehrlichia/Anaplasma catch-all
+    - Rickettsia Catch-all (23-5s rRNA)
+    - Anaplasma phagocytophilum 1
