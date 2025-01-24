@@ -97,7 +97,14 @@ Az adatok betöltése után az adatok feldolgozásra kerülnek a `process_lyme_d
 A `PilisTickDataloader` osztálynak három metódusa van:
 - `load_raw_data`: Ez a függvény példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a Pilis környékén gyűjtött kullancsok idősora (egy darab `pd.DataFrame` formájában).
 - `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozára kerül a (Google Sheet-ből) betöltött adat. Két `pd.DataFrame`-el tér vissza. (erről részletesebben a `PilisTickDataPreprocessor` osztálynál)
-- `run`: futtatja a `load_raw_data`, majd a `preprocess_data` metódust
+- `run`: futtatja a `load_raw_data`, majd a `preprocess_data` metódust. Visszatérési értéke egy dictionary, amiben a `preprocess_data` két visszatérési értéke szerepel
+
+A `PilisTickDataPreprocessor` osztálynak csak a `run` metódusa van, ami példányosítja először az `AdjustColumns`, majda z `AdjustIndices` osztályt.
+Az `AdjustColumns`-nek 4 metódusa van:
+- `rename_unnamed_columns`: A betöltés során egyes oszlopok nevei hibásan töltődnek be (pl.: `Unnamed: 0`), ezen oszlopok neveit javítja ki ez a metódus
+- `split_min_max`: Egyes oszlopoknál ("T (°C)" és "RH(%)") megjelenhet két érték is (kötőjellel elválasztva), ezért ezeket az oszlopokat két további oszlopra bontjuk (az egyikbe kisebbik a másikba a nagyobbik kerül)
+- `split_temps_and_rhs`: Az előbb említett két oszlopot további két-két oszlopra bontja a `splot_min_max` metódus segítségével (pl.: "Min - RH(%)" és "Max - RH(%)")
+- `run`: futtatja először a `rename_unnamed_columns` metódust, majd a `split_temps_and_rhs`. Végül visszatér egy darab `pd.DataFrame`-mel. 
 
 
 # Függelék
