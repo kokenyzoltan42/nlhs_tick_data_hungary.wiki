@@ -103,6 +103,7 @@ A `PilisTickDataloader` osztálynak 3 metódusa van:
 
 A `PilisTickDataPreprocessor` osztálynak két metódusa van:
 - `fill_missing_data`: Feltölti a hiányzó adatokat 0-val, vagy `NaN`-al.
+- `sum_species`: létrehoz további oszlopokat, amikben a különböző fajokhoz tartozó stádiumokat összegzi (?) - ÁTFOGALMAZNI
 - `run`: példányosítj az `AdjustColumns`, majd meghívja a `fill_missing_data` metódust. Ezt követően pedig példányosítja a `AdjustIndices` osztályt. (Végül az `AdjustIndices` `run` metódusának visszatérési értékével tér vissza)
 
 Az `AdjustColumns` osztálynak 4 metódusa van:
