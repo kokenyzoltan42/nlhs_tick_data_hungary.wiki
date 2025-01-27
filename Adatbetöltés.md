@@ -21,7 +21,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 
 # Implementációs diagram
 
-![dataloader_implementation_diagram drawio(4)](https://github.com/user-attachments/assets/c74dac47-f640-4dfd-8e3e-125d90d6607d)
+![dataloader_implementation_diagram drawio](https://github.com/user-attachments/assets/e02409f1-9023-484d-8c9b-08afb27fdb32)
 
 ## Struktúra
 
