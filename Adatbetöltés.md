@@ -21,7 +21,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 
 # Implementációs diagram
 
-![dataloader_implementation_diagram drawio](https://github.com/user-attachments/assets/e02409f1-9023-484d-8c9b-08afb27fdb32)
+![dataloader_implementation_diagram drawio (2)](https://github.com/user-attachments/assets/2cfb14f2-9a5d-43ac-82a1-95f60c77e283)
 
 ## Struktúra
 
@@ -30,7 +30,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
         - links.json
         - lists.json
     - data_loading:
-        - timeseries_related:
+        - aggregated_ts:
             - lyme_dataloader.py
             - pilis_tick_dataloader.py
             - rainfall_dataloader.py
@@ -38,14 +38,14 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
             - winter_tick_dataloader.py
     - data_preprocessing:
         - pilis:
-            - adjust_columns.py
-            - adjust_indices.py
+            - column_tranformer.py
+            - index_transformer.py
             - pilis_tick_data_preprocessor.py
         - winter_tick:
             - winter_tick_data_preprocessor.py
     - utils:
-        - assisting_methods.py
         - google_data_downloader.py
+        - google_sheet_dataloader.py
 
 
 ## Adatok lekérdezése
@@ -55,13 +55,15 @@ A projekt során két munkafüzet készült, mindegyikhez külön adatbetöltő 
 Mindkét adatbetöltő osztály munkafüzetben való futtatásra lett elkészítve. Példakód az adatok betöltésére:
 
 ```python
-from nlhs_tick_data_hungary.data.data_loading.winter_tick.winter_tick_dataloader import WinterTickDataloader
+import nlhs_tick_data_hungary.data as tick_data
 
-winter_tick_dataloader = WinterTickDataloader()
+winter_tick_dataloader = tick_data.WinterTickDataloader()
 winter_tick_data = winter_tick_dataloader.run()
 print(winter_tick_data)
 
 ```
+
+Megjegyzés: Minden adatbetöltő osztály importálva van a `nlhs_tick_data_hungary/data/__init__.py` fájlban.
 
 ## Betöltött adatok struktúrája
 
@@ -77,6 +79,8 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
     - `pilis_tick_data`: 
         - `monthly_data`: A Pilis környékén gyűjtött kullancsok idősora, havi felbontásban (`pd.DataFrame`)
         - `regular_data`: A Pilis környékén gyűjtött kullancsok idősora, az indexek megegyeznek az eredeti táblázatban lévőkkel (`pd.DataFrame`)
+---
+
 - WinterTickDataloader:
     - `every_bacteria`: Az összes baktériumot tartalmazó adattábla (`pd.DataFrame`)
     - `removed_catch_all`: Csak azokat a baktériumokat tartalmmazza, aminek a nevében nincs "catch-all" (`pd.DataFrame`)
@@ -91,44 +95,81 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 ### Idősorelemzéshez szükséges adatok betöltése
 
-Az idősorok elemzéséhez szükséges adatokat a `TimeseriesDataloader` osztály `run` metódusa tölti be. A `run` metódusban a következő osztályok kerülnek példányosításra: `LymeDataloader`, `RainfallDataloader` és `PilisTickDataloader`. Mindegyik osztálynak van egy `run` metódusa, ami meghívódik a konstruktorban (tehát a példányosításkor megtörténik az adatok betöltése, és feldolgozása).
+`TimeseriesDataLoader` metódusai:
+- `run`: példányosítja a `LymeDataLoader`, `RainfallDataLoader` és a `PilisTickDataLoader` osztályokat, majd futtatja mindegyik osztály `run` metódusát. A visszatérési értéküket egy `dictionary`-be tölti be.
 
-A `LymeDataloader` és a `RainfallDataloader` osztályok példányosítják a `GoogleDataDownloader` osztályt, aminek segítségével [Google Drive](https://drive.google.com/drive/folders/1-QY0ZyRbdkSUuw-nNk11cmHwRPJ6gkHp)-ról betöltik a megfelelő `.csv` fájlokat a `load_lyme_data` és a `load_rainfall_data` nevű metódusokon belül. A `load_lyme_data` 2 db (évi, havi felbontás), a `load_rainfall_data` 4 db (Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) `pd.Series`-el tér vissza.
-Az adatok betöltése után az adatok feldolgozásra kerülnek a `process_lyme_data` és a `process_rainfall_data` metódusokban. A csapadékmennyiséggel kapcsolatos adatok esetén ugyebár mindkét helyszínhez (Piliscsaba és Pilisszentkereszt) két-két idősor tartozik, ezeket a feldolgozás során összefűzzük (így egy-egy idősorunk (`pd.Series`) lesz Piliscsabához és Pilisszentkereszthez). Az idősorok letöltéséért és feldolgozásáért felelős metódusokat mindkét esetben külön-külön egy `run` függvény futtatja, továbbá szintén mindkét esetben egy dictionary-vel tér vissza a `run` metódus (lásd: [Betöltött adatok struktúrája](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bet%C3%B6lt%C3%B6tt-adatok-strukt%C3%BAr%C3%A1ja)).
+---
 
-A `PilisTickDataloader` osztálynak 3 metódusa van:
-- `load_raw_data`: Ez a függvény példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a Pilis környékén gyűjtött kullancsok idősora (egy darab `pd.DataFrame` formájában).
-- `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozásra kerül a (Google Sheet-ből) betöltött adat. Két `pd.DataFrame`-el tér vissza. (erről részletesebben a `PilisTickDataPreprocessor` osztálynál)
+`LymeDataLoader` metódusai:
+- `load_lyme_data`: A `GoogleDataDownloader` osztály példányosításával betölti [Google Drive](https://drive.google.com/drive/folders/1-QY0ZyRbdkSUuw-nNk11cmHwRPJ6gkHp)-ról betöltik a megfelelő `.csv` fájlokat. (Két `pd.Series`-el tér vissza: évi, havi felbontás.)
+- `process_lyme_data`: adatok feldolgozása
+- `run`: futtatja a `load_lyme_data`, majd a `process_lyme_data` metódusokat. Végül két `pd.Series`-el tér vissza
+
+---
+
+`RainfallDataLoader` metódusai:
+- `load_rainfall_data`: csapadékmennyiséggel kapcsolatos adatok betöltése (4 db: Pilisszentkereszt - 2020-23, '24; Piliscsaba - 2002-23, '24) 
+- `process_rainfall_data`: feldolgozza, majd az azonos helyszínhez tartozó idősorokat összefűzi
+- `run`: futtatja a `load_rainfall_data`, majd a `process_rainfall_data` metódusokat. (Visszatérési értékei a két helyszínhez tartozó `pd.Series`-ek)
+
+---
+
+`PilisTickDataLoader` metódusai:
+- `load_raw_data`: Példányosítja a `GoogleSheetDataLoader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a Pilis környékén gyűjtött kullancsok idősora (egy darab `pd.DataFrame` formájában).
+- `preprocess_data`: Példányosítja a `PilisTickDataPreprocessor` osztályt, aminek segítségével feldolgozásra kerül a (Google Sheet-ből) betöltött adat. (Két `pd.DataFrame`-el tér vissza.)
 - `run`: Futtatja a `load_raw_data`, majd a `preprocess_data` metódust. Visszatérési értéke egy dictionary, amiben a `preprocess_data` két visszatérési értéke szerepel.
 
-A `PilisTickDataPreprocessor` osztálynak két metódusa van:
-- `fill_missing_data`: A hiányzó adatokat 0-val, vagy `NaN`-al helyettesíti (attól függ, hogy melyik oszlopról van szó).
-- `sum_species`: Létrehoz további oszlopokat a fajok adult stádiumának, pl. _I. ricinus adult_, amiben az _I. ricinus nőstény_ és az _I. ricinus hím_ oszlopban szereplő értékeket adja össze. Továbbá létrehoz egy-egy fajra vonatkozó oszlopokat, amikben az adott faj összes talált stádiumának összege szerepel (pl. _I. ricinus_ oszlopban az _I. ricinus nőstény_, _I. ricinus hím_, _I. ricinus nimfa_ és _I. lárva_ oszlopokban lévő értékek összeges szerepel) 
-- `run`: példányosítja az `AdjustColumns` osztályt és alkalmazza `run` metódusát, majd meghívja a `fill_missing_data` metódust. Ezt követően pedig példányosítja a `AdjustIndices` osztályt. Végül az `AdjustIndices` `run` metódusának visszatérési értékével tér vissza.
+---
 
-Az `AdjustColumns` osztálynak 4 metódusa van:
-- `rename_unnamed_columns`: A betöltés során egyes oszlopok nevei hibásan töltődnek be (pl.: `Unnamed: 0`), ezen oszlopok neveit javítja ki ez a metódus. Illetve beállítja mindegyik oszlopban szereplő értékek típusát. (pl. _Gyűjtők száma_ oszlopot csak `int` értékekre korlátozza)
-- `split_min_max`: Egyes oszlopoknál ("T (°C)" és "RH(%)") megjelenhet két érték is (kötőjellel elválasztva), ezért ezeket az oszlopokat két további oszlopra bontjuk (az egyikbe kisebbik a másikba a nagyobbik kerül)
-- `split_temps_and_rhs`: Az előbb említett két oszlopot további két-két oszlopra bontja a `splot_min_max` metódus segítségével (pl.: "Min - RH(%)" és "Max - RH(%)")
-- `run`: futtatja először a `rename_unnamed_columns` metódust, majd a `split_temps_and_rhs`. Végül visszatér egy darab `pd.DataFrame`-mel. 
+`PilisTickDataPreprocessor` metódusai:
+- `fill_missing_data`: A hiányzó adatok feltöltése.
+- `sum_species`: 
+    - Létrehoz további oszlopokat a fajok _adult _stádiumának (`hím `+ `nőstény`). 
+    - Létrehoz egy-egy fajra vonatkozó oszlopokat, amikben az adott faj összes talált stádiumának összege szerepel
+- `run`: 
+    1. Példányosítja a `ColumnsTransformer` osztályt , majd meghívja a `fill_missing_data` metódust.
+    2. Példányosítja a `IndexTransformer` osztályt és alkalmazza `run` metódusát.
+    3. Az előző pontban kapott két `pd.DataFrame`-en alkalmazza a `sum_species` metódust.
 
-Az `AdjustIndices` osztálynak szintén 4 metódusa van:
+---
+
+`ColumnTransformer` metódusai:
+- `rename_unnamed_columns`:
+    - Javítja az oszlopok nevei
+    - Beállítja mindegyik oszlopban szereplő értékek típusát. (pl. _Gyűjtők száma_ oszlopot csak `int` értékekre korlátozza)
+- `split_min_max`: 
+    - Két értékkel rendelkező oszlopokat két-két oszlopra bontja
+        - _Magyarázat_: Egyes oszlopoknál ("T (°C)" és "RH(%)") megjelenhet két érték is (kötőjellel elválasztva), ezért ezeket az oszlopokat két további oszlopra bontja (az egyikbe kisebbik a másikba a nagyobbik kerül)
+- `split_temps_and_rhs`: Az előbb említett két oszlopot további két-két oszlopra bontja a `split_min_max` metódus segítségével (pl.: "Min - RH(%)" és "Max - RH(%)")
+- `run`: futtatja először a `rename_unnamed_columns` metódust, majd a `split_temps_and_rhs`. Visszatérési értéke egy `pd.DataFram`. 
+
+---
+
+`IndexTransformer` metódusai:
 - `remove_reds`: eltávolítja azokat az adatokat, amik piros színnel vannak megjelölve a Google Sheet-ben (manuálisan vannak megadva az indexek)
-- `adjust_indices_basic`: Beállítja indexként a "Gyűjtési dátum" nevezetű oszlopot. Visszatérési értéke egy `pd.DataFrame`
-- `adjust_indices_monthly_period`: Az adatokat havi szinten aggragálja. Egy-egy hónap esetén előfordul, hogy kétszer lett feltöltve adat. Ekkor az előbb felvitt adatot az előző hónaphoz rendeli ez a metódus (az utóbb feltöltött adat marad ugyanannál a hónapnál). Vannak azonban olyan hónapok, amikor kettőnél több alkalommal lett feltöltve adat. Ekkor az ehhez a hónaphoz tartozó adatokat összeadjuk. Visszatérési értéke egy `pd.DataFrame`
-- `run`: először futtatja a `remove_reds`, majd a `basic_adjustment` és a `monthly_period_adjustment` metódusokat. Két visszatérési értéke a `basic_adjustment` és a `monthly_period_adjustment` visszatérési értéke (két `pd.DataFrame`).
+- `transform_indices_basic`: Beállítja indexként a "Gyűjtési dátum" nevezetű oszlopot. (Visszatérési értéke egy `pd.DataFrame`)
+- `transform_indices_monthly_period`: 
+    - Az adatokat havi szinten aggragálja. (Visszatérési értéke egy `pd.DataFrame`)
+        - _Magyarázat_: Egy-egy hónap esetén előfordul, hogy kétszer lett feltöltve adat. Ekkor az előbb felvitt adatot az előző hónaphoz rendeli ez a metódus (az utóbb feltöltött adat marad ugyanannál a hónapnál). Vannak azonban olyan hónapok, amikor kettőnél több alkalommal lett feltöltve adat. Ekkor az ehhez a hónaphoz tartozó adatokat összeadjuk.
+- `run`: először futtatja a `remove_reds`, majd a `transform_indices_basic` és a `transform_indices_monthly_period` metódusokat. Két visszatérési értéke az utóbb futtatott két metódus visszatérési értéke
 
+---
 
 ### Télikullancsos adatok betöltése
 
-A `WinterTickDataloader` osztálynak 3 metódusa van:
-- `load_raw_data`: Példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a télikullancsos adattábla. Visszatérési értéke egy darab `pd.DataFrame`.
-- `preprocess_data`: Példányosítja a `WinterTickDataPreprocessor` osztályt, ami a feldolgozza a nyers adattáblát, majd különböző csoportokra bontja. Visszatérési értéke egy `dictionary`.
+`WinterTickDataloader` metódusai:
+- `load_raw_data`: Példányosítja a `GoogleSheetDataloader` nevű osztályt, aminek segítségével betöltésre kerül (Google Sheet-ből) a télikullancsos adattábla. 
+- `preprocess_data`: Példányosítja a `WinterTickDataPreprocessor` osztályt, ami feldolgozza a nyers adattáblát, majd különböző csoportokra bontja. Visszatérési értéke egy `dictionary`.
 - `run`: először futtatja a `load_raw_data`, majd a `preprocessor_data` metódusokat. Visszatérési értéke megegyezik a `preprocess_data` metóduséval.
 
-A `WinterTickDataPreprocessor` osztálynak 3 metódusa van:
-- `adjust_df`: Helyrehozza az indexeket, oszlopokat (a könnyebb kezelés érdekében). Visszatérési értéke egy `pd.DataFrame`
+---
+
+`WinterTickDataPreprocessor` metódusai:
+- `adjust_df`: Helyrehozza az indexeket, oszlopokat (a könnyebb kezelés érdekében).
 - `divide_df_to_groups`: A javított adattáblát felbontja 5 további adattáblára (lásd: [Betöltött adatok struktúrája](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bet%C3%B6lt%C3%B6tt-adatok-strukt%C3%BAr%C3%A1ja))
+- `run`: futtatja az `adjust_df`, majd a `divide_df_to_groups` metódusokat. Visszatérési értéke megegyezik a `divide_df_to_groups` metóduséval (`dict`).
+
+---
 
 ### Kiegészítés
 
