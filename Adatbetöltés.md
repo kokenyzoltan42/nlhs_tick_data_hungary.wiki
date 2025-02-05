@@ -28,7 +28,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 - data:
     - configs:
         - links.json
-        - lists.json
+        - long_lists.json
     - data_loading:
         - aggregated_ts:
             - lyme_dataloader.py
