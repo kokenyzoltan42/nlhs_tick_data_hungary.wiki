@@ -34,6 +34,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
             - lyme_dataloader.py
             - pilis_tick_dataloader.py
             - rainfall_dataloader.py
+            - timeseries_dataloader.py
         - winter_tick:
             - winter_tick_dataloader.py
     - data_preprocessing:
