@@ -70,7 +70,7 @@ Megjegyzés: Minden adatbetöltő osztály importálva van a `nlhs_tick_data_hun
 
 Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `dictionary`-vel tér vissza. Ezek a következőképpen néznek ki:
 
-- TimeseriesDataloader:
+- TimeseriesDataLoader:
     - `lyme_data`:
         - `lyme_data_year`: Lyme-kóros megbetegedések évi felbontásban (`pd.Series`)
         - `lyme_data_month`: Lyme-kóros megbetegedések havi felbontásban (`pd.Series`)
@@ -82,7 +82,7 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
         - `regular_data`: A Pilis környékén gyűjtött kullancsok idősora, az indexek megegyeznek az eredeti táblázatban lévőkkel (`pd.DataFrame`)
 ---
 
-- WinterTickDataloader:
+- WinterTickDataLoader:
     - `every_bacteria`: Az összes baktériumot tartalmazó adattábla (`pd.DataFrame`)
     - `removed_catch_all`: Csak azokat a baktériumokat tartalmmazza, aminek a nevében nincs "catch-all" (`pd.DataFrame`)
     - `group_1`: csak az 1-es csoportban lévő baktériumokat tartalmazó adattábla (lásd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok)) (`pd.DataFrame`)
