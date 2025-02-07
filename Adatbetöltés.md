@@ -136,8 +136,8 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 `ColumnTransformer` metódusai:
 - `rename_unnamed_columns`:
-    - Javítja az oszlopok nevei
-    - Beállítja mindegyik oszlopban szereplő értékek típusát. (pl. _Gyűjtők száma_ oszlopot csak `int` értékekre korlátozza)
+    - Javítja az oszlopok neveit
+    - Beállítja mindegyik oszlopban szereplő értékek típusát.
 - `split_min_max`: 
     - Két értékkel rendelkező oszlopokat két-két oszlopra bontja
         - _Magyarázat_: Egyes oszlopoknál ("T (°C)" és "RH(%)") megjelenhet két érték is (kötőjellel elválasztva), ezért ezeket az oszlopokat két további oszlopra bontja (az egyikbe kisebbik a másikba a nagyobbik kerül)
@@ -148,10 +148,11 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 `IndexTransformer` metódusai:
 - `remove_reds`: eltávolítja azokat az adatokat, amik piros színnel vannak megjelölve a Google Sheet-ben (manuálisan vannak megadva az indexek)
+- `adjust_months`: Az adatokat havi szinten aggregálja
+    - _Magyarázat_: Egy-egy hónap esetén előfordul, hogy kétszer lett feltöltve adat. Ekkor az előbb felvitt adatot az előző hónaphoz rendeli ez a metódus (az utóbb feltöltött adat marad ugyanannál a hónapnál). Vannak azonban olyan hónapok, amikor kettőnél több alkalommal lett feltöltve adat. Ekkor az ehhez a hónaphoz tartozó adatokat összeadjuk.
 - `transform_indices_basic`: Beállítja indexként a "Gyűjtési dátum" nevezetű oszlopot. (Visszatérési értéke egy `pd.DataFrame`)
 - `transform_indices_monthly_period`: 
-    - Az adatokat havi szinten aggragálja. (Visszatérési értéke egy `pd.DataFrame`)
-        - _Magyarázat_: Egy-egy hónap esetén előfordul, hogy kétszer lett feltöltve adat. Ekkor az előbb felvitt adatot az előző hónaphoz rendeli ez a metódus (az utóbb feltöltött adat marad ugyanannál a hónapnál). Vannak azonban olyan hónapok, amikor kettőnél több alkalommal lett feltöltve adat. Ekkor az ehhez a hónaphoz tartozó adatokat összeadjuk.
+    - Az adatokat havi szinten aggragálja az `adjust_months` metódussal és pótolja a hiányzó indexeket. (Visszatérési értéke egy `pd.DataFrame`)
 - `run`: először futtatja a `remove_reds`, majd a `transform_indices_basic` és a `transform_indices_monthly_period` metódusokat. Két visszatérési értéke az utóbb futtatott két metódus visszatérési értéke
 
 ---
@@ -176,7 +177,9 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 Az adatok [Google Drive](https://drive.google.com/drive/folders/1-QY0ZyRbdkSUuw-nNk11cmHwRPJ6gkHp)-ban vannak tárolva és az adatbetöltéshez sok linket használunk fel. Ezek a linkek a `config` mappán belül a `links.json` fájlban találhatóak (és innen töltődnek be).
 
-Továbbá például a télikullancson talált baktériumok csoportokra bontásához több, hosszú listára van szükségünk (lásd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok)). Ezek a hosszabb listák a `config` mappában található `long_lists.json` fájlból kerülnek betöltésre. 
+Továbbá a télikullancson talált baktériumok csoportokra bontásához több, hosszú listára van szükségünk (lásd.: [Baktériumcsoportok](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Adatbet%C3%B6lt%C3%A9s#bakt%C3%A9riumcsoportok)). Ezek a hosszabb listák a `config` mappában található `groups.json` fájlból kerülnek betöltésre.
+
+Az adatok feldolgozása során felhasznált hosszabb listák (kullancsfajok nevei, pirossal jelölt dátumok) a `config` mappán belül a `long_lists.json` fájlban találhatóak.
 
 # Függelék
 
