@@ -21,7 +21,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 
 # Implementációs diagram
 
-![dataloader_implementation_diagram drawio (2)](https://github.com/user-attachments/assets/2cfb14f2-9a5d-43ac-82a1-95f60c77e283)
+![dataloader_implementation_diagram drawio(5)](https://github.com/user-attachments/assets/6655b982-5863-432f-be32-4eb17e5c4b1c)
 
 ## Struktúra
 
@@ -35,6 +35,7 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
             - pilis_tick_dataloader.py
             - rainfall_dataloader.py
             - timeseries_dataloader.py
+            - core_dataloader.py
         - winter_tick:
             - winter_tick_dataloader.py
     - data_preprocessing:
@@ -93,6 +94,7 @@ Mindkét adatbetöltő osztálynak van egy `run` nevezetű metódusa, ami egy `d
 ## Implementációs diagram magyarázata
 
 Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+Az `A` osztályból `B`-be pontosan akkor mutat piros nyíl, ha az `A` osztály örökli a `B` osztályt (vagyis `B` az ősosztály). 
 
 ### Idősorelemzéshez szükséges adatok betöltése
 
