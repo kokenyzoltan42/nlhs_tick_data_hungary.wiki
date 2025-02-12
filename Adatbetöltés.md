@@ -60,7 +60,7 @@ Mindkét adatbetöltő osztály munkafüzetben való futtatásra lett elkészít
 import nlhs_tick_data_hungary.data as tick_data
 
 winter_tick_dataloader = tick_data.WinterTickDataloader()
-print(winter_tick_dataloader.data)
+print(winter_tick_dataloader.result)
 
 ```
 
