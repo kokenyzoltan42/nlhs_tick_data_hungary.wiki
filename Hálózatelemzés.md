@@ -1,0 +1,3 @@
+# Implementációs diagram
+
+# Magyarázat
