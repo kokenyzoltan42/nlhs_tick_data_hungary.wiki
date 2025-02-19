@@ -1,3 +1,5 @@
 # Implementációs diagram
 
+## Struktúra
+
 # Magyarázat
