@@ -21,3 +21,4 @@
 
 # Magyarázat
 
+Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
