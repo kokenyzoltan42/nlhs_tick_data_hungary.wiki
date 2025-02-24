@@ -22,3 +22,51 @@
 # Magyarázat
 
 Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+
+`NetworkAnalyzer` osztály metódusai:
+
+
+---
+
+`NetworkCreator` osztály metódusai:
+
+
+---
+
+`GeneralNetworkPreprocessor` osztály metódusai:
+
+
+---
+`CoOccurenceNetworkPreprocessor` osztály metódusai:
+
+
+---
+`NetworkHelper` osztály metódusai:
+
+
+---
+`SparCCRunner` osztály metódusai:
+
+
+---
+
+`StronglyCorrelatedPairExcluder` osztály metódusai:
+
+
+---
+`CorrelationCalculator` osztály metódusai:
+
+
+---
+`BasisVarianceCalculator` osztály metódusai:
+
+
+---
+`LogRatioVarianceCalculator` osztály metódusai:
+
+
+---
+
+# Kiegészítés
+
+- [SparCC algoritmust debütáló cikk](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002687#s2)
