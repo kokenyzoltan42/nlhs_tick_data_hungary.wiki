@@ -86,11 +86,12 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 `StronglyCorrelatedPairExcluder` osztály metódusai:
 
-`find_new_excluded_pair`:
-`exclude_unnecessary_components`:
-`exclude_strongly_correlated_pairs`:
+- `find_new_excluded_pair`:
+- `exclude_unnecessary_components`:
+- `exclude_strongly_correlated_pairs`:
 
 (első kettő segédfgv.)
+
 ---
 `CorrelationCalculator` osztály metódusai:
 - `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ($\Omega$ és $T$ mátrixokat) (behelyettesítés a cikk 10-es egyenletébe)
