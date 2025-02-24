@@ -1,5 +1,7 @@
 # Implementációs diagram
 
+![halozatelemzes_implmentacio drawio (1)](https://github.com/user-attachments/assets/77ee9ece-20dc-436e-b3fa-4a5e875fc5dd)
+
 ## Struktúra
 
 - network:
@@ -9,8 +11,8 @@
         - sparcc:
             - basis_variance_calculator.py
             - correlation_calculator.py
+            - log_ratio_variance_calculator.py
             - sparcc_runner.py
-            - variation_matrix_calculator.py
             - strongly_correlated_pair_excluder.py
         - co_occurence_network_preprocessor.py
         - general_network_preprocessor.py
@@ -18,3 +20,4 @@
         - network_helper.py
 
 # Magyarázat
+
