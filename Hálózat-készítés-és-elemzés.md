@@ -5,6 +5,8 @@
 ## Struktúra
 
 - network:
+    - network_analyzing:
+        - network_analyzer.py
     - network_creation:
         - network_creator.py
     - network_preparation:
