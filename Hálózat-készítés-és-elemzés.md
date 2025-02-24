@@ -21,6 +21,9 @@
     - utils:
         - network_helper.py
 
+## SparCC algoritmus paraméterei:
+
+
 # Magyarázat
 
 Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
@@ -73,17 +76,24 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 - `select_type`: Kiválasztja azokat az oszlopokat, amiben a megadott ivar neve van
 
 ---
-`SparCCRunner` osztály metódusai:
+`SparCCRunner` osztály metódusa(i):
+
+- `run`: Egy `for` cikluson belül példányosítja a `StronglyCorrelatedPairExcluder` osztályt, aminek eredményeit minden iterációnál lementi, végül az eredmények mediánjával tér vissza. 
+    - Egy 50 baktériumot tartalmazó táblázat esetén egy $50 \times 50$-es mátrixszal tér vissza.
 
 
 ---
 
 `StronglyCorrelatedPairExcluder` osztály metódusai:
 
+`find_new_excluded_pair`:
+`exclude_unnecessary_components`:
+`exclude_strongly_correlated_pairs`:
 
+(első kettő segédfgv.)
 ---
 `CorrelationCalculator` osztály metódusai:
-
+- `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ($\Omega$ és $T$ mátrixokat) (behelyettesítés a cikk 10-es egyenletébe)
 
 ---
 `BasisVarianceCalculator` osztály metódusai:
@@ -91,7 +101,9 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
-
+- `convert_to_fractions`: Amennyiben nem hányadosként szerepelnének az értékek, akkor átkonvertálja azzá
+- `regenerate_data_with_dirichlet`: Újra generálja a `convert_to_fractions` metódussal kapott adatot Dirichlet-eloszlás szerint
+- `run`: Futtatja a `convert_to_fractions`, majd a `regenerate_data_with_dirichlet` metódusokat.
 
 ---
 
