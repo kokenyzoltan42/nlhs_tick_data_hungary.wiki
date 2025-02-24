@@ -81,6 +81,7 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 - `run`: Egy `for` cikluson belül példányosítja a `StronglyCorrelatedPairExcluder` osztályt, aminek eredményeit minden iterációnál lementi, végül az eredmények mediánjával tér vissza. 
     - Egy 50 baktériumot tartalmazó táblázat esetén egy $50 \times 50$-es mátrixszal tér vissza.
 
+(inkább legyen az, hogy egy metódus futtat le egy iterációt, egy másik metódus futtatja n_iter(?)-szer és elmenti az adatokat, egy harmadik metódus legyen pl. a run ami futtatja a második metódust és az eredmények mediánjával tér vissza)
 
 ---
 
