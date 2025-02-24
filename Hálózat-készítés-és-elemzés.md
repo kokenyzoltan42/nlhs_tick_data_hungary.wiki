@@ -27,20 +27,42 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 `NetworkAnalyzer` osztály metódusai:
 
+- `calc_network_diameter`:
+- `calc_modularity`:
+- `calc_weighted_degree`:
+- `calc_number_of_communities`:
+- `calc_number_of_triangles`:
+- `calc_largest_connected_component`:
+- `calc_average_path_length`:
+- `calc_degree_centrality`:
+- `calc_betweenness_centrality`:
+- `calc_closeness_centrality`:
+- `calc_eigenvector_centrality`:
+
+- `?calc_hub_taxa?`:
 
 ---
 
 `NetworkCreator` osztály metódusai:
-
+- `prepare_data_for_network_creation`: Előkészíti az adatok az alapján, hogy milyen típusú hálózatot szeretnénk létrehozni.
+    - SparCC (alapú hálózat) esetén példányosításra kerül a `GeneralNetworkPreprocessor` osztály, majd a `SparCCRunner` osztály
+    - Páronkénti előfordulásokat tartalmazó hálózat esetén a `CoOccurenceNetworkPreprocessor` kerül példányosításra
+- `create_network`: A feldolgozott adatok alapján létrehozza a hálózatot (egy `networkx`-beli `Graph` objektumként)
+- `run`: futtatja a `prepare_data_for_network_creation` metódust, majd a `create_network` metódust. (A hálózat az osztály `network` attribútumában kerül tárolásra)
 
 ---
 
 `GeneralNetworkPreprocessor` osztály metódusai:
 
+- `select_type_of_data`: A `NetworkHelper` osztály `select_type` metódusának segítségével megszűri az adatot. 
+- `prepare_dataframe_by_time`: A megadott év és hónap alapján szűri meg az adatot
+
+(A metódusok ebben a sorrendben kerülnek futtatásra a konstruktorban)
 
 ---
 `CoOccurenceNetworkPreprocessor` osztály metódusai:
-
+- `filter_and_transform_dataframe`: Az adat szűréséhez példányosítja a `GeneralNetworkPreprocessor` osztályt, majd amennyiben csak a Nőstények, Hímek, vagy az összes kullancs adatait vonjuk be az elemzésbe, akkor futtatja a `NetworkHelper` osztály `create_crosstable` metódusát
+- `create_crosstable_based_on_type_of_data`
 
 ---
 `NetworkHelper` osztály metódusai:
