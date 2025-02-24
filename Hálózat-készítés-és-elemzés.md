@@ -68,7 +68,9 @@ Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` oszt
 
 ---
 `NetworkHelper` osztály metódusai:
-
+- `create_crosstable`: Kereszttábla készítése
+    - A kereszttábla i-edik sorában és j-edik oszlopában lévő érték azt jelenti, hogy hány alkalommal fordult elő közösen az i-edik és a j-edik baktérium (OTU) ugyanazon a kullancson
+- `select_type`: Kiválasztja azokat az oszlopokat, amiben a megadott ivar neve van
 
 ---
 `SparCCRunner` osztály metódusai:
