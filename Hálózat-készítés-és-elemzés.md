@@ -29,11 +29,17 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 ### SparCC algoritmus paraméterei:
 
+`data: pd.DataFrame`
+`x_iter: int`:
+`n_iter: int`: (nem ez lesz a neve (valszeg egyiknek sem))
+`tol: float`:
+
+
 ### Példa a `NetworkAnalyzer` osztály `config` argumentumára:
 
 Ha például a háózatnak csak a modularitására, illetve a hálózatban lévő háromszügekre vagyunk kíváncsiak, akkor a következő dictionary-t kell megadni:
 
-```
+```python
 config = {
     'calc_network_diameter': False,
     'calc_modularity': True,
