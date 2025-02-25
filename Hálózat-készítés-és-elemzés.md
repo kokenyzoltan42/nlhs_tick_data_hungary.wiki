@@ -2,6 +2,8 @@
 
 ![halozatelemzes_implmentacio drawio (1)](https://github.com/user-attachments/assets/77ee9ece-20dc-436e-b3fa-4a5e875fc5dd)
 
+Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+
 ## Struktúra
 
 - network:
@@ -21,18 +23,40 @@
     - utils:
         - network_helper.py
 
-## SparCC algoritmus paraméterei:
+## Hálózatelemzés fontosabb paraméterei
+
+### Hálózat létrehozásához példakód
+
+### SparCC algoritmus paraméterei:
+
+### Példa a `NetworkAnalyzer` osztály `config` argumentumára:
+
+Ha például a háózatnak csak a modularitására, illetve a hálózatban lévő háromszügekre vagyunk kíváncsiak, akkor a következő dictionary-t kell megadni:
+
+```
+config = {
+    'calc_network_diameter': False,
+    'calc_modularity': True,
+    'calc_weighted_degree': False,
+    'calc_number_of_communities': False,
+    'calc_number_of_triangles': True,
+    'calc_largest_connected_component': False,
+    'calc_average_path_length': False,
+    'calc_degree_centrality': False,
+    'calc_betweenness_centrality': False,
+    'calc_closeness_centrality': False,
+    'calc_eigenvector_centrality': False
+}
+```
 
 
-# Magyarázat
-
-Az `A` osztályból `B`-be pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
+# Osztályok metódusai
 
 `NetworkAnalyzer` osztály metódusai:
 
 - `calc_network_diameter`:
 - `calc_modularity`:
-- `calc_weighted_degree`:
+- `calc_weighted_degree`: (? - valszeg nem ez a neve, hanem average_degree_connectivity)
 - `calc_number_of_communities`:
 - `calc_number_of_triangles`:
 - `calc_largest_connected_component`:
