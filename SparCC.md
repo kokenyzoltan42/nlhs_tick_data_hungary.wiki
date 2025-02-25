@@ -1,3 +1,7 @@
+# SparCC leírása
+
+Ez a leírás nem teljesértékű, nem tartalmazza a teljes elméleti hátteret (jelenleg). A leírás célja, hogy megmagyarázza a [SparCC algoritmus lépései] című szekció egy-egy lépését (pl. Hogyan határozzuk a szórásokat).
+
 # SparCC algoritmus lépései
 
 1. Újrageneráljuk az adatokat Dirichlet-eloszlás szerint (az eredeti $x_i$ vektorokból $w_i$ vektorok lesznek)
