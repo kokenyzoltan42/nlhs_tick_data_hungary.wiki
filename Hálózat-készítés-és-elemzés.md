@@ -62,13 +62,13 @@ config = {
 
 - `calc_network_diameter`: Kiszámolja a hálózat átmérőjét
 - `calc_modularity`: Meghatározza a hálózat modularitását
-- `calc_weighted_degree`: (`average_degree_connectivity` jobb név) Számolja a csomópontok átlagos fokszám-összekapcsolódását, figyelembe véve a kapcsolatok súlyát, hogy megállapítsa, a hasonló fokszámú csomópontok mennyire kapcsolódnak egymáshoz.
+- `calc_weighted_degree`: (`average_degree_connectivity` jobb név) Kiszámolja a csomópontok átlagos fokszám-összekapcsolódását, figyelembe véve a kapcsolatok súlyát, hogy megállapítsa, a hasonló fokszámú csomópontok mennyire kapcsolódnak egymáshoz.
 - `calc_number_of_communities`: Megállapítja, hány különálló közösség (vagy csoport) alkotja a hálózatot
 - `calc_number_of_triangles`: Kiszámolja a hálózatban található háromszögek számát
 - `calc_largest_connected_component`: Azonosítja a hálózat legnagyobb összefüggő komponensét
 - `calc_average_path_length`: Kiszámolja a csomópontok között mért átlagos legrövidebb út hosszát
 - `calc_degree_centrality`: Megméri a csomópontok fokszám-centrális értékét
-- `calc_betweenness_centrality`: Számolja a köztes központi értéket, amely azt mutatja, hogy egy csomópont milyen gyakran fordul elő a hálózat legrövidebb útjain (?)
+- `calc_betweenness_centrality`: Kiszámolja a köztes központi értéket, amely azt mutatja, hogy egy csomópont milyen gyakran fordul elő a hálózat legrövidebb útjain (?)
 - `calc_closeness_centrality`: Kiszámolja a közelségi központi értéket, amely azt méri, hogy egy csomópont milyen közel helyezkedik el a hálózat többi csomópontjához
 - `calc_eigenvector_centrality`: Meghatározza a sajátvektor centralitást, amely a csomópont fontosságát értékeli a hálózatban
 - `calc_hub_taxa`: Azonosítja a hálózat kulcsszereplőit
@@ -78,7 +78,7 @@ config = {
 ---
 
 `NetworkCreator` osztály metódusai:
-- `prepare_data_for_network_creation`: Előkészíti az adatok az alapján, hogy milyen típusú hálózatot szeretnénk létrehozni.
+- `prepare_data_for_network_creation`: Előkészíti az adatokat a megadott hálózattípus alapján
     - SparCC (alapú hálózat) esetén példányosításra kerül a `GeneralNetworkPreprocessor` osztály, majd a `SparCCRunner` osztály
     - Páronkénti előfordulásokat tartalmazó hálózat esetén a `CoOccurenceNetworkPreprocessor` kerül példányosításra
 - `create_network`: A feldolgozott adatok alapján létrehozza a hálózatot (egy `networkx`-beli `Graph` objektumként)
