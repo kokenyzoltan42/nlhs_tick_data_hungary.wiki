@@ -1,6 +1,4 @@
-# SparCC leírása
-
-Ez a leírás nem teljesértékű, nem tartalmazza a teljes elméleti hátteret (jelenleg). A leírás célja, hogy megmagyarázza a [SparCC algoritmus lépései] című szekció egy-egy lépését (pl. Hogyan határozzuk a szórásokat).
+Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyelőre) az, hogy a [Hálózat készítése és elemzése] Wiki oldalon található implementációs leírást érthetőbbé tegye.
 
 # SparCC algoritmus lépései
 
