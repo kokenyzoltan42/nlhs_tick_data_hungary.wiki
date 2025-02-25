@@ -1,6 +1,6 @@
 # Implementációs diagram
 
-![halozatelemzes_implmentacio drawio (1)](https://github.com/user-attachments/assets/77ee9ece-20dc-436e-b3fa-4a5e875fc5dd)
+![halozatelemzes_implmentacio drawio (2)](https://github.com/user-attachments/assets/0cf5ccf5-79e8-4ec3-a4db-7b5b3fc33b14)
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
 
