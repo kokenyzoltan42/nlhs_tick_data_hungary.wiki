@@ -29,10 +29,10 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 ### SparCC algoritmus paraméterei:
 
-`data: pd.DataFrame`
-`x_iter: int`:
-`n_iter: int`: (nem ez lesz a neve (valszeg egyiknek sem))
-`tol: float`:
+- `data: pd.DataFrame`
+- `x_iter: int`:
+- `n_iter: int`: (nem ez lesz a neve (valszeg egyiknek sem))
+- `tol: float`:
 
 
 ### Példa a `NetworkAnalyzer` osztály `config` argumentumára:
@@ -60,19 +60,20 @@ config = {
 
 `NetworkAnalyzer` osztály metódusai:
 
-- `calc_network_diameter`:
-- `calc_modularity`:
-- `calc_weighted_degree`: (? - valszeg nem ez a neve, hanem average_degree_connectivity)
-- `calc_number_of_communities`:
-- `calc_number_of_triangles`:
-- `calc_largest_connected_component`:
-- `calc_average_path_length`:
-- `calc_degree_centrality`:
-- `calc_betweenness_centrality`:
-- `calc_closeness_centrality`:
-- `calc_eigenvector_centrality`:
+- `calc_network_diameter`: Kiszámolja a hálózat átmérőjét
+- `calc_modularity`: Meghatározza a hálózat modularitását
+- `calc_weighted_degree`: (`average_degree_connectivity` jobb név) Számolja a csomópontok átlagos fokszám-összekapcsolódását, figyelembe véve a kapcsolatok súlyát, hogy megállapítsa, a hasonló fokszámú csomópontok mennyire kapcsolódnak egymáshoz.
+- `calc_number_of_communities`: Megállapítja, hány különálló közösség (vagy csoport) alkotja a hálózatot
+- `calc_number_of_triangles`: Kiszámolja a hálózatban található háromszögek számát
+- `calc_largest_connected_component`: Azonosítja a hálózat legnagyobb összefüggő komponensét
+- `calc_average_path_length`: Kiszámolja a csomópontok között mért átlagos legrövidebb út hosszát
+- `calc_degree_centrality`: Megméri a csomópontok fokszám-centrális értékét
+- `calc_betweenness_centrality`: Számolja a köztes központi értéket, amely azt mutatja, hogy egy csomópont milyen gyakran fordul elő a hálózat legrövidebb útjain (?)
+- `calc_closeness_centrality`: Kiszámolja a közelségi központi értéket, amely azt méri, hogy egy csomópont milyen közel helyezkedik el a hálózat többi csomópontjához
+- `calc_eigenvector_centrality`: Meghatározza a sajátvektor centralitást, amely a csomópont fontosságát értékeli a hálózatban
+- `calc_hub_taxa`: Azonosítja a hálózat kulcsszereplőit
 
-- `?calc_hub_taxa?`:
+- `run`: Futtatja a `config` argumentumban megadott dictionary szerint a megfelelő függvényeket, és eredményeiket egy dictionary-ben gyűjti össze.
 
 ---
 
@@ -94,6 +95,7 @@ config = {
 
 ---
 `CoOccurenceNetworkPreprocessor` osztály metódusai:
+
 - `filter_and_transform_dataframe`: Az adat szűréséhez példányosítja a `GeneralNetworkPreprocessor` osztályt, majd amennyiben csak a Nőstények, Hímek, vagy az összes kullancs adatait vonjuk be az elemzésbe, akkor futtatja a `NetworkHelper` osztály `create_crosstable` metódusát (?? ez így nem lesz tökéletes)
 - `create_crosstable_based_on_type_of_data`: A megadott adattípus alapján megszűri az adatot, illetve létrehoz egy kereszttáblát, amiben a egy-egy baktérium páronkénti előfordulása szerepel
 - `apply_percentage`: A kereszttábla értékeit százalékos alakra hozása (amennyiben nem két ivar különbségét tekintjük)
@@ -101,6 +103,7 @@ config = {
 
 ---
 `NetworkHelper` osztály metódusai:
+
 - `create_crosstable`: Kereszttábla készítése
     - A kereszttábla i-edik sorában és j-edik oszlopában lévő érték azt jelenti, hogy hány alkalommal fordult elő közösen az i-edik és a j-edik baktérium (OTU) ugyanazon a kullancson
 - `select_type`: Kiválasztja azokat az oszlopokat, amiben a megadott ivar neve van
@@ -108,20 +111,17 @@ config = {
 ---
 `SparCCRunner` osztály metódusa(i):
 
-- `run`: Egy `for` cikluson belül példányosítja a `StronglyCorrelatedPairExcluder` osztályt, aminek eredményeit minden iterációnál lementi, végül az eredmények mediánjával tér vissza. 
-    - Egy 50 baktériumot tartalmazó táblázat esetén egy $50 \times 50$-es mátrixszal tér vissza.
-
-(inkább legyen az, hogy egy metódus futtat le egy iterációt, egy másik metódus futtatja n_iter(?)-szer és elmenti az adatokat, egy harmadik metódus legyen pl. a run ami futtatja a második metódust és az eredmények mediánjával tér vissza)
+- `run_sparcc`: Példányosítja a `StronglyCorrelatedPairExcluder` osztályt és futtatja a `run` metódusát
+- `run_iteration` Futtatja a `run_sparcc` metódust `n_iter`-szer és az tárolja az eredményeket (ezekkel tér vissza)
+- `run`: Futtatja a `run_iteration` metódust, majd a visszatérési értékeinek mediánjaival tér vissza
 
 ---
 
 `StronglyCorrelatedPairExcluder` osztály metódusai:
 
-- `find_new_excluded_pair`:
-- `exclude_unnecessary_components`:
-- `exclude_strongly_correlated_pairs`:
-
-(első kettő segédfgv.)
+- `find_new_excluded_pair`: Megkeresi az erősen korreláló (korábban nem kivett) párokat és az indexükkel tér vissza
+- `exclude_unnecessary_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
+- `run`: Futtatja a `find_new_excluded_pair` metódust, majd a `exclude_unnecessary_components` metódust és visszatérési értékük alapján hagy ki baktérium párokat, illetve komponenseket az elemzésből
 
 ---
 `CorrelationCalculator` osztály metódusai:
@@ -129,12 +129,12 @@ config = {
 
 ---
 `BasisVarianceCalculator` osztály metódusai:
-
+- `run`: Példányosítja a `LogRatioVarianceCalculator` osztályt, majd futtatja a `run` metódusát, aminek visszatérési értékéből meghatározza a szórásokat ($\Omega$ mátrix)
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
-- `convert_to_fractions`: Amennyiben nem hányadosként szerepelnének az értékek, akkor átkonvertálja azzá
-- `regenerate_data_with_dirichlet`: Újra generálja a `convert_to_fractions` metódussal kapott adatot Dirichlet-eloszlás szerint
+- `convert_to_fractions`: Amennyiben nem hányadosként szerepelnének az értékek, akkor átkonvertálja őket
+- `regenerate_data_with_dirichlet`: Újra generálja a `convert_to_fractions` metódussal kapott eredményt Dirichlet-eloszlás szerint
 - `run`: Futtatja a `convert_to_fractions`, majd a `regenerate_data_with_dirichlet` metódusokat.
 
 ---
