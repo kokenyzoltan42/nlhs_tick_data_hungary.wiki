@@ -1,4 +1,4 @@
-A következő implementációs diagramnak (és a hozzátartozó leírásnak) könnyebb értelmezése érdekében ajánlott elolvasni a [SparCC] Wiki oldalt.
+A következő implementációs diagramnak (és a hozzátartozó leírásnak) könnyebb értelmezése érdekében ajánlott elolvasni a [SparCC](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC) Wiki oldalt.
 
 # Implementációs diagram
 
@@ -31,10 +31,10 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 ### SparCC algoritmus paraméterei:
 
-- `data: pd.DataFrame`
-- `x_iter: int`:
-- `n_iter: int`: (nem ez lesz a neve (valszeg egyiknek sem))
-- `tol: float`:
+- `data: pd.DataFrame`: eredeti adatmátrix, amin futtatni szeretnénk az algoritmust
+- `n_iter: int`: hány alkalommal történjen meg a korrelációk számolása
+- `x_iter: int`: Az algoritmus 5. lépése hány alkalommal fusson le
+- `tol: float`: Mennyitől számít egy korreláció erősnek
 
 
 ### Példa a `NetworkAnalyzer` osztály `config` argumentumára:
