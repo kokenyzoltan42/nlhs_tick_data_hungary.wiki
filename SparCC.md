@@ -33,6 +33,18 @@ Az adatok Dirichlet-eloszlás szerinti újragenerálása kapcsán érdemes még 
 ### 2. lépés
 
 A $t_ij$ értékek meghatározása kétféleképpen is elvégezhető:
-    1. Komponensenként végezzük el az osztásokat (ideális)
-    2. Vegyük észre, hogy $t_{ij} = \mathrm{Var}\left[\log{\frac{w_i}{w_j}}\right] = \mathrm{Var}\left[\log{w_i} - \log{w_j}\right]$.
-A legjobb (és leggyorsabb) megoldás python-ban az első verzió alkalmazása.
+- Komponensenként végezzük el az osztásokat
+- Vegyük észre, hogy $t_{ij} = \mathrm{Var}\left[\log{\frac{w_i}{w_j}}\right] = \mathrm{Var}\left[\log{w_i} - \log{w_j}\right]$.
+
+A legjobb (és leggyorsabb) megoldás python-ban az első verzió alkalmazása. (Az így kapott $T$ mátrix $50 \times 50$-es lesz)
+
+### 3. lépés
+
+A fent említett egyenletből a következőképpen kapható meg az $\Omega$ mátrix:
+
+Először definiáljuk az $50 \times 50$-es $M$ mátrixot, aminek főátlójában $50 - 1 = 49$-ek szerepelnek, a többi helyen pedig $1$-esek. Az $\Omega$ mátrixot a következőképpen számolhatjuk ki:
+
+$$\Omega = \sum_{j=1}^{50} t_{ij} \cdot M^{-1}$$
+
+
+
