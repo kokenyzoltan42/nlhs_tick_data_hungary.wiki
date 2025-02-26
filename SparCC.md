@@ -46,7 +46,7 @@ Először definiáljuk az $50 \times 50$-es $M$ mátrixot, aminek főátlójába
 
 $$\Omega = \left(\sum_{j=1}^{50} t_{ij} \right) \cdot M^{-1}$$
 
-Az így kapott $\Omega$ mátrix is $50 \times 50$-es lesz. Arról, hogy miért érdemes így kiszámolni az $\Omega$ mátrixot az [5.lépés]-nél olvashatunk.
+Az így kapott $\Omega$ mátrix is $50 \times 50$-es lesz. Arról, hogy miért érdemes így kiszámolni az $\Omega$ mátrixot az [5. lépésnél](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-lépés) olvashatunk.
 
 ### 4. lépés
 
@@ -54,5 +54,14 @@ Bár ez a lépés nem igényelne különösebb magyarázatot, de annyit még ér
 
 ### 5. lépés
 
+Az első szekcióban leírt lépéssorozat elég részletes, ezért itt csak a [3. lépésnél](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-lépés) említett $M$ mátrixról lesz szó.
+
+Az $M$ mátrix efféle meghatározása kényelmes számunkra, mivel ha ki kell zárnunk egy-egy párt, akkor azt ezen mátrixon keresztül tehetjük meg. Ha a legerősebb korreláció a 2. és 5. baktérium között van, akkor kivonunk egyet $m_{2,5}$, $m_{5,2}$, $m_{2,2}$, $m_{5,5}$-ből.
+
+Ha egy komponenst (baktériumot) ki kell zárnunk az elemzésből, akkor a $T$ mátrix esetén lenullázuk az ahhoz a komponenshez tartozó sort, oszlopot. Az $M$ mátrix esetén hasonlóan járunk el annyi különbséggel, hogy a főátlóban meg kell hagynunk egy $1$-est.
+
+Az így kapott $M$ és $T$ mátrixok segítségével újra kiszámoljuk a korrelációt és a kizárt baktérium sorát és oszlopát `NaN` értékekkel helyettesítjük.
+
+(Ezt a lépést pedig ugyebár addig ismételgetjük (mindig az előző iterációból kapott korrelációkkal és $M$ mátrixszal), amíg találunk erősen korreláló párokat, vagy amíg az iteráció tart)
 
 
