@@ -22,9 +22,9 @@ $$\rho_{ij} = \dfrac{\omega_i^2 + \omega_j^2 - t_{ij}}{2 \cdot \omega_i \cdot \o
     1. Azonosítjuk a legerősebben korreláló, korábban nem kizárt párt (az, hogy mi számít erősen korrelálónak függ az algoritmus paramétereitől) és hozzáadjuk a "kizárt párok listájához".
     2. Azonosítjuk azokat a komponenseket, amik kizárólag kizárt párokból állnak és kihagyjuk őket az elemzésből. Amennyiben 3 kivételével minden komponenst ki kellett hagyni az elemzésből, akkor leáll az algoritmus (nem teljesültek a feltételek)
     3. Amennyiben szükség volt komponensek eltávolítására, újra kell számolni a $T$ mátrixot, majd a korrelációkat.
-    4. Újra iterációt alkalmazunk az i.-től iii-ig, addig amíg el nem érjük a kívánt iterációt (`n_iter`?), vagy amíg már nem találunk erősen korreláló párokat.
+    4. Újra iterációt alkalmazunk az i.-től iii-ig, addig amíg el nem érjük a kívánt iteráció mennyiséget (`x_iter`), vagy amíg már nem találunk erősen korreláló párokat.
 
-Az eddigi lépéseket (1-től 5-ig) `n_iter` alkalommal végezzük el és minden iterációnál letároljuk a korrelációkat. Végül a korrelációk mediánjával tér vissza az algoritmus.
+Az eddigi lépéseket (1-től 5-ig) `n_iter` alkalommal végezzük el és minden iterációnál letároljuk a korrelációkat. Végül a korrelációmátrixok mediánjával tér vissza az algoritmus.
 
 ## Javaslatok az algoritmus egy-egy lépésének megvalósításához
 
