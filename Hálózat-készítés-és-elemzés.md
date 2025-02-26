@@ -27,13 +27,11 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 ## Hálózatelemzés fontosabb paraméterei
 
-### Hálózat létrehozásához példakód
-
 ### SparCC algoritmus paraméterei:
 
 - `data: pd.DataFrame`: eredeti adatmátrix, amin futtatni szeretnénk az algoritmust
 - `n_iter: int`: hány alkalommal történjen meg a korrelációk számolása
-- `x_iter: int`: Az algoritmus 5. lépése hány alkalommal fusson le
+- `x_iter: int`: Az algoritmus [5. lépése](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s) hány alkalommal fusson le
 - `tol: float`: Mennyitől számít egy korreláció erősnek
 
 
@@ -92,8 +90,7 @@ config = {
 
 - `select_type_of_data`: A `NetworkHelper` osztály `select_type` metódusának segítségével megszűri az adatot. 
 - `prepare_dataframe_by_time`: A megadott év és hónap alapján szűri meg az adatot
-
-(A metódusok ebben a sorrendben kerülnek futtatásra a konstruktorban)
+- `run`: futtatja a `select_type_of_data`, majd a `prepare_dataframe_by_time`
 
 ---
 `CoOccurenceNetworkPreprocessor` osztály metódusai:
@@ -107,11 +104,11 @@ config = {
 `NetworkHelper` osztály metódusai:
 
 - `create_crosstable`: Kereszttábla készítése
-    - A kereszttábla i-edik sorában és j-edik oszlopában lévő érték azt jelenti, hogy hány alkalommal fordult elő közösen az i-edik és a j-edik baktérium (OTU) ugyanazon a kullancson
+    - A kereszttábla $i$-edik sorában és $j$-edik oszlopában lévő érték azt jelenti, hogy hány alkalommal fordult elő közösen az $i$-edik és a $j$-edik baktérium (OTU) ugyanazon a kullancson
 - `select_type`: Kiválasztja azokat az oszlopokat, amiben a megadott ivar neve van
 
 ---
-`SparCCRunner` osztály metódusa(i):
+`SparCCRunner` osztály metódusai:
 
 - `run_sparcc`: Példányosítja a `StronglyCorrelatedPairExcluder` osztályt és futtatja a `run` metódusát
 - `run_iteration` Futtatja a `run_sparcc` metódust `n_iter`-szer és az tárolja az eredményeket (ezekkel tér vissza)
@@ -121,13 +118,13 @@ config = {
 
 `StronglyCorrelatedPairExcluder` osztály metódusai:
 
-- `find_new_excluded_pair`: Megkeresi az erősen korreláló (korábban nem kivett) párokat és az indexükkel tér vissza
-- `exclude_unnecessary_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
-- `run`: Futtatja a `find_new_excluded_pair` metódust, majd a `exclude_unnecessary_components` metódust és visszatérési értékük alapján hagy ki baktérium párokat, illetve komponenseket az elemzésből
+- `find_new_excluded_pair`: Megkeresi az legerősebben korreláló (korábban nem kivett) párt és az indexükkel tér vissza
+- `exclude_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
+- `run`: A `find_new_excluded_pair` és az `exclude_components` metódusokat `x_iter` alkalommal futtatja
 
 ---
 `CorrelationCalculator` osztály metódusai:
-- `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ($\Omega$ és $T$ mátrixokat) (behelyettesítés a cikk 10-es egyenletébe)
+- `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat.
 
 ---
 `BasisVarianceCalculator` osztály metódusai:
@@ -135,8 +132,8 @@ config = {
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
-- `convert_to_fractions`: Amennyiben nem hányadosként szerepelnének az értékek, akkor átkonvertálja őket
-- `regenerate_data_with_dirichlet`: Újra generálja a `convert_to_fractions` metódussal kapott eredményt Dirichlet-eloszlás szerint
+- `regenerate_data_with_dirichlet`: Újra generálja az eredeti adatmátrixot Dirichlet-eloszlás szerint
+- `calc_log_ratio_var`: Kiszámolja a log-ratio-k szórását.
 - `run`: Futtatja a `convert_to_fractions`, majd a `regenerate_data_with_dirichlet` metódusokat.
 
 ---
