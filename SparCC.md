@@ -46,7 +46,7 @@ Először definiáljuk az $50 \times 50$-es $M$ mátrixot, aminek főátlójába
 
 $$\Omega = \left(\sum_{j=1}^{50} t_{ij} \right) \cdot M^{-1}$$
 
-Arról, hogy miért érdemes így kiszámolni az $\Omega$ mátrixot az [5.lépés]-nél olvashatunk.
+Az így kapott $\Omega$ mátrix is $50 \times 50$-es lesz. Arról, hogy miért érdemes így kiszámolni az $\Omega$ mátrixot az [5.lépés]-nél olvashatunk.
 
 ### 4. lépés
 
