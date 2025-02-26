@@ -95,7 +95,7 @@ config = {
 ---
 `CoOccurenceNetworkPreprocessor` osztály metódusai:
 
-- `filter_and_transform_dataframe`: Az adat szűréséhez példányosítja a `GeneralNetworkPreprocessor` osztályt, majd amennyiben csak a Nőstények, Hímek, vagy az összes kullancs adatait vonjuk be az elemzésbe, akkor futtatja a `NetworkHelper` osztály `create_crosstable` metódusát (?? ez így nem lesz tökéletes)
+- `filter_and_transform_dataframe`: Az adat szűréséhez példányosítja a `GeneralNetworkPreprocessor` osztályt, majd amennyiben csak a Nőstények, Hímek, vagy az összes kullancs adatait vonjuk be az elemzésbe, akkor futtatja a `NetworkHelper` osztály `create_crosstable` metódusát
 - `create_crosstable_based_on_type_of_data`: A megadott adattípus alapján megszűri az adatot, illetve létrehoz egy kereszttáblát, amiben a egy-egy baktérium páronkénti előfordulása szerepel
 - `apply_percentage`: A kereszttábla értékeit százalékos alakra hozása (amennyiben nem két ivar különbségét tekintjük)
 - `run`: Először futtatja a `filter_and_transform_dataframe`, majd a `create_crosstable_based_on_type_of_data` nevű metódusokat, majd az `apply_percentage` metódust.
@@ -122,9 +122,13 @@ config = {
 - `exclude_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
 - `run`: A `find_new_excluded_pair` és az `exclude_components` metódusokat `x_iter` alkalommal futtatja ([5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s))
 
+Megjegyzés: Ebben az osztályban kerül definiálásra a SparCC algoritmus leírásánál említett $M$ mátrix.
+
 ---
 `CorrelationCalculator` osztály metódusa(i):
 - `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ([4. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#4-l%C3%A9p%C3%A9s))
+
+Megjegyzés: Ennek az osztálynak bemenete a `StronglyCorrelatedPairExcluder` osztályban definiált $M$ mátrix (azért, hogy tovább adhassa a `BasisVarianceCalculator` osztálynak)
 
 ---
 `BasisVarianceCalculator` osztály metódusa(i):
