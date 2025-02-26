@@ -6,7 +6,7 @@ Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyel�
 
 ## Főbb lépések
 
-1. Újrageneráljuk az adatokat Dirichlet-eloszlás szerint (az eredeti $x_i$ vektorokból $w_i$ vektorok lesznek)
+1. Újrageneráljuk az adatokat Dirichlet-eloszlás szerint ((az eredeti $x_i$ vektorokból $w_i$ vektorok lesznek))
 2. Kiszámoljuk a log-ratio-k varianciáját: $t_{ij} = \mathrm{Var}\left[\log{\space \frac{w_i}{w_j}}\right]$, ahol $w_i$ és $w_j$ az i-edik és j-edik baktériumhoz tartozó vektor. Így kapjuk meg a $T$ mátrixot
 3. Becsüljük a szórásokat ($\Omega$ mátrix). Ennek kiszámolásához a következő "egyenletet" oldjuk meg:
 
