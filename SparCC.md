@@ -1,4 +1,6 @@
-Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyelőre) az, hogy a [Hálózat készítése és elemzése] Wiki oldalon található implementációs leírást érthetőbbé tegye.
+Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyelőre) az, hogy a [Hálózat készítés és elemzése](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Hálózat-készítés-és-elemzés) című Wiki oldalon található implementációs leírást érthetőbbé tegye.
+
+[Eredeti cikk](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002687#s2)
 
 # SparCC algoritmus lépései
 
@@ -19,3 +21,18 @@ $$\rho_{ij} = \dfrac{\omega_i^2 + \omega_j^2 - t_{ij}}{2 \cdot \omega_i \cdot \o
     4. Újra iterációt alkalmazunk az i.-től iii-ig, addig amíg el nem érjük a kívánt iterációt (`n_iter`?), vagy amíg már nem találunk erősen korreláló párokat.
 
 Az eddigi lépéseket (1-től 5-ig) `x_iter` alkalommal végezzük el és minden iterációnál letároljuk a korrelációkat. Végül a korrelációk mediánjával tér vissza az algoritmus.
+
+## Algoritmus egy-egy lépésének megvalósítása ("kiegészítés")
+
+Az általánosság megszorítása nélkül tételezzük fel, hogy kezdetben az adatmátrixunk egy $50 \times 200$-as. Ami azt jelenti, hogy $50$ db baktérium (OTU) adatait vizsgáljuk $200$ db mintán ([Példa](https://github.com/dlegor/SparCC/blob/master/example/fake_data.txt)).
+
+### 1. lépés
+
+Az adatok Dirichlet-eloszlás szerinti újragenerálása kapcsán érdemes még annyit megemlíteni, hogyan kezeljük le a nullákat (ez ugye egy zavaró tényező a log-transzformációnál). Erre sokféle módszer van, de mi azt a megoldást alkalmazzuk, hogy az adatmátrix minden eleméhez hozzáadunk $1$-et.
+
+### 2. lépés
+
+A $t_ij$ értékek meghatározása kétféleképpen is elvégezhető:
+    1. Komponensenként végezzük el az osztásokat (ideális)
+    2. Vegyük észre, hogy $t_{ij} = \mathrm{Var}\left[\log{\frac{w_i}{w_j}}\right] = \mathrm{Var}\left[\log{w_i} - \log{w_j}\right]$.
+A legjobb (és leggyorsabb) megoldás python-ban az első verzió alkalmazása.
