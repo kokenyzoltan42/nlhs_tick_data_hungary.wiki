@@ -8,7 +8,9 @@ Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyel�
 2. Kiszámoljuk a log-ratio-k varianciáját: $t_{ij} = \mathrm{Var}\left[\log{\space \frac{w_i}{w_j}}\right]$, ahol $w_i$ és $w_j$ az i-edik és j-edik baktériumhoz tartozó vektor. Így kapjuk meg a $T$ mátrixot
 3. Becsüljük a szórásokat ($\Omega$ mátrix). Ennek kiszámolásához a következő "egyenletet" oldjuk meg:
 
- $$\sum_{j=1}^D t_{ij} \approx (D-1)\cdot \omega_{i}^2 + \sum_{j \neq i}^{D} \omega_{j}^2, \space \space \space i = 1, 2, ..., D$$
+ $$\sum_{j=1}^D t_{ij} \approx (D-1)\cdot \omega_{i}^2 + \sum_{j \neq i}^{D} \omega_{j}^2, \space \space \space i = 1, 2, ..., D$$,
+
+ahol $\omega_i = \mathrm{Var}\left[\log{\space w_i}\right]
 
 4. A szórások meghatározása után már vissza tudunk helyettesíteni a következő egyenletbe (Mivel ismerjük a $T$, illetve $\Omega$ mátrixokat):
 
