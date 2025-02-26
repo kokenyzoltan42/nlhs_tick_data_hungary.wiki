@@ -5,7 +5,7 @@ Ez a dokumentáció nem tartalmazza a teljes elméleti hátteret. Célja (egyel�
 # SparCC algoritmus lépései
 
 1. Újrageneráljuk az adatokat Dirichlet-eloszlás szerint (az eredeti $x_i$ vektorokból $w_i$ vektorok lesznek)
-2. Kiszámoljuk a log-ratio-k varianciáját: $t_{ij} = \mathrm{Var}\left[\log{\frac{w_i}{w_j}}\right]$, ahol $w_i$ és $w_j$ az i-edik és j-edik baktériumhoz tartozó vektor. Így kapjuk meg a $T$ mátrixot
+2. Kiszámoljuk a log-ratio-k varianciáját: $t_{ij} = \mathrm{Var}\left[\log{\space \frac{w_i}{w_j}}\right]$, ahol $w_i$ és $w_j$ az i-edik és j-edik baktériumhoz tartozó vektor. Így kapjuk meg a $T$ mátrixot
 3. Becsüljük a szórásokat ($\Omega$ mátrix). Ennek kiszámolásához a következő "egyenletet" oldjuk meg:
 
  $$\sum_{j=1}^D t_{ij} \approx (D-1)\cdot \omega_{i}^2 + \sum_{j \neq i}^{D} \omega_{j}^2, \space \space \space i = 1, 2, ..., D$$
@@ -45,6 +45,14 @@ A fent említett egyenletből a következőképpen kapható meg az $\Omega$ mát
 Először definiáljuk az $50 \times 50$-es $M$ mátrixot, aminek főátlójában $50 - 1 = 49$-ek szerepelnek, a többi helyen pedig $1$-esek. Az $\Omega$ mátrixot a következőképpen számolhatjuk ki:
 
 $$\Omega = \left(\sum_{j=1}^{50} t_{ij} \right) \cdot M^{-1}$$
+
+Arról, hogy miért érdemes így kiszámolni az $\Omega$ mátrixot az [5.lépés]-nél olvashatunk.
+
+### 4. lépés
+
+Bár ez a lépés nem igényelne különösebb magyarázatot, de annyit még érdemes megemlíteni, hogy a numerikus pontosság érdekében érdemes először kiszámolni a számlálót és azt beszorozni $0.5$-el, majd ezt az eredményt leosztani $\omega_i$-vel és végül az így kapott eredményt leosztani $\omega_j$-vel.
+
+### 5. lépés
 
 
 
