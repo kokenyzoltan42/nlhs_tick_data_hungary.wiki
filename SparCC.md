@@ -44,7 +44,7 @@ A fent említett egyenletből a következőképpen kapható meg az $\Omega$ mát
 
 Először definiáljuk az $50 \times 50$-es $M$ mátrixot, aminek főátlójában $50 - 1 = 49$-ek szerepelnek, a többi helyen pedig $1$-esek. Az $\Omega$ mátrixot a következőképpen számolhatjuk ki:
 
-$$\Omega = \sum_{j=1}^{50} t_{ij} \cdot M^{-1}$$
+$$\Omega = \left(\sum_{j=1}^{50} t_{ij} \right) \cdot M^{-1}$$
 
 
 
