@@ -1,3 +1,5 @@
+A következő implementációs diagramnak (és a hozzátartozó leírásnak) könnyebb értelmezése érdekében ajánlott elolvasni a [SparCC] Wiki oldalt.
+
 # Implementációs diagram
 
 ![halozatelemzes_implmentacio drawio (2)](https://github.com/user-attachments/assets/0cf5ccf5-79e8-4ec3-a4db-7b5b3fc33b14)
