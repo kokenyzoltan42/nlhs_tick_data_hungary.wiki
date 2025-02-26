@@ -62,13 +62,13 @@ config = {
 
 - `calc_network_diameter`: Kiszámolja a hálózat átmérőjét
 - `calc_modularity`: Meghatározza a hálózat modularitását
-- `calc_weighted_degree`: (`average_degree_connectivity` jobb név) Kiszámolja a csomópontok átlagos fokszám-összekapcsolódását, figyelembe véve a kapcsolatok súlyát, hogy megállapítsa, a hasonló fokszámú csomópontok mennyire kapcsolódnak egymáshoz.
+- `calc_average_degree_connectivity`: Kiszámolja a csomópontok átlagos fokszám-összekapcsolódását, figyelembe véve a kapcsolatok súlyát, hogy megállapítsa, a hasonló fokszámú csomópontok mennyire kapcsolódnak egymáshoz.
 - `calc_number_of_communities`: Megállapítja, hány különálló közösség (vagy csoport) alkotja a hálózatot
 - `calc_number_of_triangles`: Kiszámolja a hálózatban található háromszögek számát
 - `calc_largest_connected_component`: Azonosítja a hálózat legnagyobb összefüggő komponensét
 - `calc_average_path_length`: Kiszámolja a csomópontok között mért átlagos legrövidebb út hosszát
 - `calc_degree_centrality`: Megméri a csomópontok fokszám-centrális értékét
-- `calc_betweenness_centrality`: Kiszámolja a köztes központi értéket, amely azt mutatja, hogy egy csomópont milyen gyakran fordul elő a hálózat legrövidebb útjain (?)
+- `calc_betweenness_centrality`: Kiszámolja a közöttiség centralitást, amely azt mutatja, hogy mely szereplők voltak leginkább közvetítő szerepben, és hány legrövidebb út haladt át rajtuk ([Forrás](https://www.ksh.hu/statszemle_archive/terstat/2021/2021_05/ts610504.pdf) - 11. oldal)
 - `calc_closeness_centrality`: Kiszámolja a közelségi központi értéket, amely azt méri, hogy egy csomópont milyen közel helyezkedik el a hálózat többi csomópontjához
 - `calc_eigenvector_centrality`: Meghatározza a sajátvektor centralitást, amely a csomópont fontosságát értékeli a hálózatban
 - `calc_hub_taxa`: Azonosítja a hálózat kulcsszereplőit
