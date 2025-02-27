@@ -2,7 +2,7 @@ A következő implementációs diagramnak (és a hozzátartozó leírásnak) kö
 
 # Implementációs diagram
 
-![halozatelemzes_implmentacio drawio (2)](https://github.com/user-attachments/assets/0cf5ccf5-79e8-4ec3-a4db-7b5b3fc33b14)
+![halozatelemzes_implmentacio drawio (3)](https://github.com/user-attachments/assets/b02fb904-58c0-46d2-a80b-88f7b9ce9ca1)
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
 
@@ -80,7 +80,7 @@ config = {
 `NetworkCreator` osztály metódusai:
 - `prepare_data_for_network_creation`: Előkészíti az adatokat a megadott hálózattípus alapján
     - SparCC (alapú hálózat) esetén példányosításra kerül a `GeneralNetworkPreprocessor` osztály, majd a `SparCCRunner` osztály
-    - Páronkénti előfordulásokat tartalmazó hálózat esetén a `CoOccurenceNetworkPreprocessor` kerül példányosításra
+    - Páronkénti előfordulásokat tartalmazó hálózat esetén először példányosítja a `GeneralNetworkPreprocessor`, majd a  `CoOccurenceNetworkPreprocessor` osztályt.
 - `create_network`: A feldolgozott adatok alapján létrehozza a hálózatot (egy `networkx`-beli `Graph` objektumként)
 - `run`: futtatja a `prepare_data_for_network_creation` metódust, majd a `create_network` metódust. (A hálózat az osztály `network` attribútumában kerül tárolásra)
 
@@ -95,8 +95,7 @@ config = {
 ---
 `CoOccurenceNetworkPreprocessor` osztály metódusai:
 
-- `filter_and_transform_dataframe`: Az adat szűréséhez példányosítja a `GeneralNetworkPreprocessor` osztályt, majd amennyiben csak a Nőstények, Hímek, vagy az összes kullancs adatait vonjuk be az elemzésbe, akkor futtatja a `NetworkHelper` osztály `create_crosstable` metódusát
-- `create_crosstable_based_on_type_of_data`: A megadott adattípus alapján megszűri az adatot, illetve létrehoz egy kereszttáblát, amiben a egy-egy baktérium páronkénti előfordulása szerepel
+- `create_crosstable_based_on_type_of_data`: A megadott adattípus alapján megszűri az adatot, illetve ahhoz létrehoz egy kereszttáblát, amiben a egy-egy baktérium páronkénti előfordulása szerepel
 - `apply_percentage`: A kereszttábla értékeit százalékos alakra hozása (amennyiben nem két ivar különbségét tekintjük)
 - `run`: Először futtatja a `filter_and_transform_dataframe`, majd a `create_crosstable_based_on_type_of_data` nevű metódusokat, majd az `apply_percentage` metódust.
 
