@@ -78,9 +78,9 @@ config = {
 ---
 
 `NetworkCreator` osztály metódusai:
-- `prepare_data_for_network_creation`: Előkészíti az adatokat a megadott hálózattípus alapján
-    - SparCC (alapú hálózat) esetén példányosításra kerül a `GeneralNetworkPreprocessor` osztály, majd a `SparCCRunner` osztály
-    - Páronkénti előfordulásokat tartalmazó hálózat esetén először példányosítja a `GeneralNetworkPreprocessor`, majd a  `CoOccurenceNetworkPreprocessor` osztályt.
+- `prepare_data_for_network_creation`: Előkészíti az adatokat a megadott hálózattípus alapján. Az adatok szűrése érdekében példányosítja a `GeneralNetworkPreprocessor` osztályt, majd:
+    - SparCC (alapú hálózat) esetén példányosításra kerül a `SparCCRunner` osztály, aminek `data` argumentumába a `GeneralNetworkPreprocessor` osztály `preprocessed_df` attribútuma kerül
+    - Páronkénti előfordulásokat tartalmazó hálózat esetén a `CoOccurenceNetworkPreprocessor` osztály kerül példányosításra, aminek `data` argumentumába a `GeneralNetworkPreprocessor` osztály `preprocessed_df` attribútuma kerül
 - `create_network`: A feldolgozott adatok alapján létrehozza a hálózatot (egy `networkx`-beli `Graph` objektumként)
 - `run`: futtatja a `prepare_data_for_network_creation` metódust, majd a `create_network` metódust. (A hálózat az osztály `network` attribútumában kerül tárolásra)
 
