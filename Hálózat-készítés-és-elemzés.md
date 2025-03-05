@@ -32,7 +32,7 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 - `data: pd.DataFrame`: eredeti adatmátrix, amin futtatni szeretnénk az algoritmust
 - `n_iter: int`: hány alkalommal történjen meg a korrelációk számolása
 - `x_iter: int`: Az algoritmus [5. lépése](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s) hány alkalommal fusson le
-- `tol: float`: Mennyitől számít egy korreláció erősnek
+- `treshold: float`: Mennyitől számít egy korreláció erősnek
 
 
 ### Példa a `NetworkAnalyzer` osztály `config` argumentumára:
