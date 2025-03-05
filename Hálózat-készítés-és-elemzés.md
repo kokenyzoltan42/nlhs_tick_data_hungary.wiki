@@ -125,13 +125,15 @@ Megjegyzés: Ebben az osztályban kerül definiálásra a SparCC algoritmus leí
 
 ---
 `CorrelationCalculator` osztály metódusa(i):
-- `run`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ([4. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#4-l%C3%A9p%C3%A9s))
+- `substitute_into_formula`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ([4. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#4-l%C3%A9p%C3%A9s))
+- `run`: Futtatja a `substitute_into_formula` metódust
 
 Megjegyzés: Ennek az osztálynak bemenete a `StronglyCorrelatedPairExcluder` osztályban definiált $M$ mátrix (azért, hogy tovább adhassa a `BasisVarianceCalculator` osztálynak)
 
 ---
 `BasisVarianceCalculator` osztály metódusa(i):
-- `run`: Példányosítja a `LogRatioVarianceCalculator` osztályt, majd futtatja a `run` metódusát, aminek visszatérési értékéből meghatározza a szórásokat ($\Omega$ mátrix) ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s))
+- `calculate_basis_variance`: Példányosítja a `LogRatioVarianceCalculator` osztályt, majd futtatja a `run` metódusát, aminek visszatérési értékéből meghatározza a szórásokat ($\Omega$ mátrix) ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s))
+- `run`: Futtatja a `calculate_basis_variance` metódust
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
