@@ -54,6 +54,9 @@ A betöltendő adatok a következő linkeken keresztül tekinthetőek meg:
 
 A projekt során két munkafüzet készült, mindegyikhez külön adatbetöltő osztály tartozik: `TimeseriesDataLoader` és `WinterTickDataloader`.
 
+- [Pilisi adatok ábrázolásai](https://colab.research.google.com/drive/1bIs6f8bLJS1GVQZE0LNWGp50SkhtihJ_#scrollTo=aW8RuX7GE6j-)
+- [Télikullancsos adatok ábrázolásai](https://colab.research.google.com/drive/1k4ct1uQ9m71vV1Ac0nNMu-jO_RS7dmx2#scrollTo=TdZr-VfdjGMG)
+
 Mindkét adatbetöltő osztály munkafüzetben való futtatásra lett elkészítve. Példakód az adatok betöltésére:
 
 ```python
