@@ -2,7 +2,7 @@ A következő implementációs diagramnak (és a hozzátartozó leírásnak) kö
 
 # Implementációs diagram
 
-![halozatelemzes_implmentacio drawio](https://github.com/user-attachments/assets/d6f098d1-72ff-435d-8c0a-cbf8a2ff9f47)
+![halozatelemzes_implmentacio drawio(1)](https://github.com/user-attachments/assets/53a77594-865d-45ca-a1c7-dc4a09de5773)
 
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
@@ -11,6 +11,7 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 - network:
     - network_analyzing:
+        - node_manipulator.py
         - network_analyzer.py
     - network_creation:
         - network_creator.py
@@ -56,8 +57,31 @@ config = {
 }
 ```
 
+### Példák a `NodeManipulator` osztály `config` argumentumára:
+
+```python
+config_attacking = {
+        'mode': 'attacking',  # Csúcsmanipuláció típusa - Csúcs eltávolítás
+        'attack_type': 'cascading_degree'  # Stratégia
+    }
+
+config_defending = {
+        'mode': 'defending',  # Csúcsmanipuláció típusa - Csúcs hozzáadás
+        'iterations': 50,  # Hányszor adjunk hozzá csúcsot
+        'k': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
+        'metric': 'APL'  # Metrika
+    }
+```
+
 
 # Osztályok metódusai
+
+`NodeManipulator` osztály metódusai:
+- `run_defending`: Egy iteráción belül hozzáad csúcsokat a hálózathoz és kiszámolja az LCC-t, vagy az APL-t
+- `run_attacking`: Különböző stratégiákkal távolít el csúcsokat a hálózatból és számolja ki a connectivity loss-t.
+- `run_simulation`: A `config`-beli paraméterek alapján futtatja vagy a `run_defending`-et, vagy a `run_attacking`-et
+
+---
 
 `NetworkAnalyzer` osztály metódusai:
 
@@ -69,7 +93,7 @@ config = {
 - `calc_largest_connected_component`: Azonosítja a hálózat legnagyobb összefüggő komponensét
 - `calc_average_path_length`: Kiszámolja a csomópontok között mért átlagos legrövidebb út hosszát
 - `calc_degree_centrality`: Megméri a csomópontok fokszám-centrális értékét
-- `calc_betweenness_centrality`: Kiszámolja a közöttiség centralitást, amely azt mutatja, hogy mely szereplők voltak leginkább közvetítő szerepben, és hány legrövidebb út haladt át rajtuk ([Forrás](https://www.ksh.hu/statszemle_archive/terstat/2021/2021_05/ts610504.pdf) - 11. oldal)
+- `calc_betweenness_centrality`: Kiszámolja a közöttiség centralitást, amely azt mutatja, hogy mely szereplők voltak leginkább közvetítő szerepben, és hány legrövidebb út haladt át rajtuk ([Forrás]:(https://www.ksh.hu/statszemle_archive/terstat/2021/2021_05/ts610504.pdf) - 11. oldal)
 - `calc_closeness_centrality`: Kiszámolja a közelségi központi értéket, amely azt méri, hogy egy csomópont milyen közel helyezkedik el a hálózat többi csomópontjához
 - `calc_eigenvector_centrality`: Meghatározza a sajátvektor centralitást, amely a csomópont fontosságát értékeli a hálózatban
 - `calc_hub_taxa`: Azonosítja a hálózat kulcsszereplőit
