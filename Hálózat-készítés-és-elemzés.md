@@ -2,7 +2,8 @@ A következő implementációs diagramnak (és a hozzátartozó leírásnak) kö
 
 # Implementációs diagram
 
-![halozatelemzes_implmentacio drawio (3)](https://github.com/user-attachments/assets/b02fb904-58c0-46d2-a80b-88f7b9ce9ca1)
+![halozatelemzes_implmentacio drawio](https://github.com/user-attachments/assets/d6f098d1-72ff-435d-8c0a-cbf8a2ff9f47)
+
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
 
