@@ -81,6 +81,8 @@ config_defending = {
 - `run_attacking`: Különböző stratégiákkal távolít el csúcsokat a hálózatból és számolja ki a connectivity loss-t.
 - `run_simulation`: A `config`-beli paraméterek alapján futtatja vagy a `run_defending`-et, vagy a `run_attacking`-et
 
+A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metódusai segítségével kerülnek kiszámolásra.
+
 ---
 
 `NetworkAnalyzer` osztály metódusai:
