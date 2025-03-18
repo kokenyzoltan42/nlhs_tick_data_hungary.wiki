@@ -94,7 +94,7 @@ A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metó
 - `calc_size_of_largest_connected_component`: Meghatározza a legnagyobb összefüggő komponens méretét
 - `calc_average_path_length`: Kiszámolja a csomópontok között mért átlagos legrövidebb út hosszát
 - `calc_degree_centrality`: Megméri a csomópontok fokszám-centrális értékét
-- `calc_betweenness_centrality`: Kiszámolja a közöttiség centralitást, amely azt mutatja, hogy mely szereplők voltak leginkább közvetítő szerepben, és hány legrövidebb út haladt át rajtuk ([Forrás]:(https://www.ksh.hu/statszemle_archive/terstat/2021/2021_05/ts610504.pdf) - 11. oldal)
+- `calc_betweenness_centrality`: Kiszámolja a közöttiség centralitást, amely azt mutatja, hogy mely szereplők voltak leginkább közvetítő szerepben, és hány legrövidebb út haladt át rajtuk ([Forrás:](https://www.ksh.hu/statszemle_archive/terstat/2021/2021_05/ts610504.pdf) - 11. oldal)
 - `calc_closeness_centrality`: Kiszámolja a közelségi központi értéket, amely azt méri, hogy egy csomópont milyen közel helyezkedik el a hálózat többi csomópontjához
 - `calc_eigenvector_centrality`: Meghatározza a sajátvektor centralitást, amely a csomópont fontosságát értékeli a hálózatban
 - `calc_average_weighted_degree`: Kiszámolja a súlyozott élek átlagát
