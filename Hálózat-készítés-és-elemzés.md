@@ -136,9 +136,8 @@ A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metó
 ---
 `SparCCRunner` osztály metódusai:
 
-- `run_sparcc`: Példányosítja a `StronglyCorrelatedPairExcluder` osztályt és futtatja a `run` metódusát
-- `run_iteration` Futtatja a `run_sparcc` metódust `n_iter`-szer és az tárolja az eredményeket (ezekkel tér vissza)
-- `run`: Futtatja a `run_iteration` metódust, majd a visszatérési értékeinek mediánjaival tér vissza
+- `estimate_component_fractions`: Az eredeti adat mintavételezése Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
+- `run`: Futtatja az algoritmust `n_iter` alkalommal, majd az eredmények mediánjával tér vissza.
 
 ---
 
@@ -146,27 +145,22 @@ A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metó
 
 - `find_new_excluded_pair`: Megkeresi az legerősebben korreláló (korábban nem kivett) párt és az indexükkel tér vissza
 - `exclude_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
-- `run`: A `find_new_excluded_pair` és az `exclude_components` metódusokat `x_iter` alkalommal futtatja ([5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s))
-
-Megjegyzés: Ebben az osztályban kerül definiálásra a SparCC algoritmus leírásánál említett $M$ mátrix.
+- `run`: A `find_new_excluded_pair` és az `exclude_components` metódusokat `x_iter` alkalommal futtatja ([5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s)), illetve eredményeik szerint manipulálja az $M$ és $T$ mátrixokat. Minden iterációnál újra-és újra meghatározza a korrelációkat 
 
 ---
 `CorrelationCalculator` osztály metódusa(i):
-- `substitute_into_formula`: Példányosítja a `BasisVarianceCalculator` osztályt, aminek segítségével kapott szórások alapján meghatározza a korrelációkat. ([4. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#4-l%C3%A9p%C3%A9s))
+- `substitute_into_formula`: Behelyettesíti a $\Omega$ és a $T$ mátrix elemeit a korrelációs képletbe. ([4. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#4-l%C3%A9p%C3%A9s))
 - `run`: Futtatja a `substitute_into_formula` metódust
-
-Megjegyzés: Ennek az osztálynak bemenete a `StronglyCorrelatedPairExcluder` osztályban definiált $M$ mátrix (azért, hogy tovább adhassa a `BasisVarianceCalculator` osztálynak)
 
 ---
 `BasisVarianceCalculator` osztály metódusa(i):
-- `calculate_basis_variance`: Példányosítja a `LogRatioVarianceCalculator` osztályt, majd futtatja a `run` metódusát, aminek visszatérési értékéből meghatározza a szórásokat ($\Omega$ mátrix) ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s))
+- `calculate_basis_variance`: Kiszámolja az $\Omega$ mátrixot, lásd ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s)
 - `run`: Futtatja a `calculate_basis_variance` metódust
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
-- `regenerate_data_with_dirichlet`: Újra generálja az eredeti adatmátrixot Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
 - `calc_log_ratio_var`: Kiszámolja a log-ratio-k szórását. ([2. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#2-l%C3%A9p%C3%A9s))
-- `run`: Futtatja a `convert_to_fractions`, majd a `regenerate_data_with_dirichlet` metódusokat.
+- `run`: Futtatja a `regenerate_data_with_dirichlet` metódusokat.
 
 ---
 
