@@ -137,7 +137,7 @@ A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metó
 `SparCCRunner` osztály metódusai:
 
 - `estimate_component_fractions`: Az eredeti adat mintavételezése Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
-- `run`: Futtatja az algoritmust `n_iter` alkalommal, majd az eredmények mediánjával tér vissza.
+- `run`: Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredmények mediánjával tér vissza. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `BasisVarianceCalculator`, `CorrelationCalculator`, `StronglyCorrelatedPairHandler`
 
 ---
 
@@ -154,7 +154,7 @@ A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metó
 
 ---
 `BasisVarianceCalculator` osztály metódusa(i):
-- `calculate_basis_variance`: Kiszámolja az $\Omega$ mátrixot, lásd ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s)
+- `calculate_basis_variance`: Kiszámolja az $\Omega$ mátrixot, lásd ([3. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-l%C3%A9p%C3%A9s))
 - `run`: Futtatja a `calculate_basis_variance` metódust
 
 ---
