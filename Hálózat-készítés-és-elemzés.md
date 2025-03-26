@@ -144,11 +144,15 @@ config_defending = {
 `SparCCRunner` osztály metódusai:
 
 - `estimate_component_fractions`: Az eredeti adat mintavételezése Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
-- `run`: Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredmények mediánjával tér vissza. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `BasisVarianceCalculator`, `CorrelationCalculator`, `StronglyCorrelatedPairHandler`
+- `run`: Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredmények mediánjával tér vissza. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `CorrelationUpdater`, `StronglyCorrelatedPairHandler`
 
 ---
 
-`StronglyCorrelatedPairExcluder` osztály metódusai:
+`StronglyCorrelatedPairHandler` osztály metódusai:
+
+- `run`: futtatja `x_iter` alkalommal a SparCC algoritmus [5. lépését](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s)
+- `process_exclusion`: Az erősen korreláló párok indexeinél $0$-val helyettesíti a $T$ mátrixot. Illetve módosítja az $M$ mátrix értékeit.
+
 
 - `find_new_excluded_pair`: Megkeresi az legerősebben korreláló (korábban nem kivett) párt és az indexükkel tér vissza
 - `exclude_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
