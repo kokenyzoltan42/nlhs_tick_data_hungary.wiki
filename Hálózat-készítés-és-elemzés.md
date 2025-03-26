@@ -10,19 +10,20 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 - network:
     - network_analyzing:
-        - node_manipulator.py
         - network_analyzer.py
+        - node_manipulator.py
     - network_creation:
         - network_creator.py
     - network_preparation:
-        - sparcc:
-            - basis_variance_calculator.py
-            - correlation_calculator.py
-            - log_ratio_variance_calculator.py
-            - sparcc_runner.py
-            - strongly_correlated_pair_handler.py
         - co_occurence_network_preprocessor.py
         - general_network_preprocessor.py
+    - sparcc:
+        - basis_variance_calculator.py
+        - correlation_calculator.py
+        - correlation_updater.py
+        - log_ratio_variance_calculator.py
+        - sparcc_runner.py
+        - strongly_correlated_pair_handler.py
     - utils:
         - network_helper.py
 
@@ -76,11 +77,17 @@ config_defending = {
 # Osztályok metódusai
 
 `NodeManipulator` osztály metódusai:
-- `run_defending`: Egy iteráción belül hozzáad csúcsokat a hálózathoz és kiszámolja az LCC-t, vagy az APL-t
-- `run_attacking`: Különböző stratégiákkal távolít el csúcsokat a hálózatból és számolja ki a connectivity loss-t.
-- `run_simulation`: A `config`-beli paraméterek alapján futtatja vagy a `run_defending`-et, vagy a `run_attacking`-et
 
-A folyamat során a különböző hálózati metrikák a `NetworkAnalyzer` metódusai segítségével kerülnek kiszámolásra.
+- `run_simulation`: Konfigurációs paraméterek szimuláció futtatása (`run_defending`, vagy `run_attacking`)
+- `run_defending`: Minden egyes iterációnál hozzáad egy csúcsot a gráfhoz és kiszámolja a konfigurációs paraméter szerinti értéket (pl. APL, vagy LCC)
+- `run_attacking`: A konfigurációs paraméterek szerinti stratégia alapján távolítja el a csúcsokat és számolja ki a 'connectivity loss'-t
+- `_determine_weight_range`: Meghatározza a hálózatban lévő legkisebb és legnagyobb értékű súlyt
+- `_add_new_node`: Hozzáad egy csúcsot a hálózathoz
+- `_connect_to_existing_nodes`: Az újonnan hozzáadott csúcsot összeköto a konfigurációs paraméterek között megadott számú csúccsal
+- `_compute_metric`: A konfigurációs paraméterek szerinti metrikát számolja ki a hálózaton
+- `_compute_lcc`: Kiszámolja a legnagyobb összefüggő komponens méretét
+- `_get_removal_order`: Amennyiben a konfigurációs paraméterek szerinti stratégia megköveteli, meghatározza azt a sorrendet, ami alapján eltávolítja a csúcsokat a hálózatból
+- `_select_node_to_remove`: KIválasztja az eltávolítandó csúcs indexét.
 
 ---
 
