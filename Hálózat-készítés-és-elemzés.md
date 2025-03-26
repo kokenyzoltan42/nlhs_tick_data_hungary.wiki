@@ -62,14 +62,14 @@ config = {
 
 ```python
 config_attacking = {
-        'mode': 'attacking',  # Csúcsmanipuláció típusa - Csúcs eltávolítás
+        'manipulation_type': 'attacking',  # Csúcsmanipuláció típusa - Csúcs eltávolítás
         'attack_type': 'cascading_degree'  # Stratégia
     }
 
 config_defending = {
-        'mode': 'defending',  # Csúcsmanipuláció típusa - Csúcs hozzáadás
-        'iterations': 50,  # Hányszor adjunk hozzá csúcsot
-        'k': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
+        'manipulation_type': 'defending',  # Csúcsmanipuláció típusa - Csúcs hozzáadás
+        'nodes_to_add': 50,  # Hányszor adjunk hozzá csúcsot
+        'num_of_connections': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
         'metric': 'APL'  # Metrika
     }
 ```
@@ -187,6 +187,8 @@ Ennnek az osztálynak részletesebb működéséről [ebben](https://github.com/
 
 ## A csúcsmanipulációról kicsit bővebben
 
+Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.
+
 A csúcsmanipulációnak két verziója lett implementálva:
 - 'attacking' - csúcseltávolítás
 - 'defending' - csúcshozzáadás
@@ -197,7 +199,7 @@ A következő két fejezetben ennek a két típusnak a leírása olvasható.
 
 Ezt a típusú csúcsmanipulációt úgy kezdjük, hogy kiválasztjuk, hogy milyen stratégia alapján távolítjuk el a csúcsokat. A következők lettek implementálva:
 - `random`: Véletlenszerűen kiválasztunk egy csúcsot és azt eltávolítjuk.
-- `betweenness` és `degree`: Az iteráció előtt kiszámoljuk a csúcsokhoz tartozó betweenness/degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
+- `initial_betweenness` és `initial_degree`: Az iteráció előtt kiszámoljuk a csúcsokhoz tartozó betweenness/degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
 - `cascading_betweenness` és `cascading_degree`: Itt annyi a különbség, hogy nem csak az elején, hanem minden egyes iterációnál újra kiszámoljuk mindegyik csúcshoz a betweenness/degree centrality értékeket és eltávolítjuk a legnagyobbat.
 
 A csúcsok eltávolítása kapcsán kíváncsiak vagyunk arra, hogy milyen mértékben sérül a hálózat stabilitása. Ennek meghatározásához minden egyes iterációnál kiszámoljuk a 'connectivity loss' értéket.
@@ -211,8 +213,8 @@ Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0
 ### 'Defending'
 
 A csúcsok hozzáadásánál már több paraméterünk van:
-- `k`: Egy újonnan hozzáadott csúcsot hány már létező csúccsal akarjuk összekötni
-- `iterations`: Hány csúcsot adjunk hozzá a hálózathoz
+- `num_of_connections`: Egy újonnan hozzáadott csúcsot hány már létező csúccsal akarjuk összekötni
+- `nodes_to_add`: Hány csúcsot adjunk hozzá a hálózathoz
 - `metric`: Milyen metrikát alkalmazzunk (APL és LCC van implementálva)
 
 A csúcsok hozzáadásánál csak egy stratégia lett implementálva: `random`.
