@@ -79,6 +79,8 @@ config_defending = {
 
 `NodeManipulator` osztály metódusai:
 
+Ennnek az osztálynak részletesebb működéséről ebben a fejezetben lehet olvasni.
+
 - `run_simulation`: Konfigurációs paraméterek szimuláció futtatása (`run_defending`, vagy `run_attacking`)
 - `run_defending`: Minden egyes iterációnál hozzáad egy csúcsot a gráfhoz és kiszámolja a konfigurációs paraméter szerinti értéket (pl. APL, vagy LCC)
 - `run_attacking`: A konfigurációs paraméterek szerinti stratégia alapján távolítja el a csúcsokat és számolja ki a 'connectivity loss'-t
