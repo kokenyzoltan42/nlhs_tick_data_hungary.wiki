@@ -151,12 +151,10 @@ config_defending = {
 `StronglyCorrelatedPairHandler` osztály metódusai:
 
 - `run`: futtatja `x_iter` alkalommal a SparCC algoritmus [5. lépését](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s)
-- `process_exclusion`: Az erősen korreláló párok indexeinél $0$-val helyettesíti a $T$ mátrixot. Illetve módosítja az $M$ mátrix értékeit.
-
-
-- `find_new_excluded_pair`: Megkeresi az legerősebben korreláló (korábban nem kivett) párt és az indexükkel tér vissza
-- `exclude_components`: Azonosítja azokat a komponenseket, amelyek csak kizárt párokat alkotnak és eltávolítja őket az elemzésből
-- `run`: A `find_new_excluded_pair` és az `exclude_components` metódusokat `x_iter` alkalommal futtatja ([5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s)), illetve eredményeik szerint manipulálja az $M$ és $T$ mátrixokat. Minden iterációnál újra-és újra meghatározza a korrelációkat 
+- `process_exclusion`: Az erősen korreláló párok indexeinél $0$-val helyettesíti a $T$ mátrixot. Illetve módosítja az $M$ mátrix értékeit (lásd [5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s)).
+- `update_correlation_matrix`: Frissíti a korrelációs mátrixot
+- `find_new_excluded_pair`: Megkeresi a legerősebben korreláló párt.
+- `exclude_component`: Kizárja az elemzésből azokat a komponenseket, ahol csak erősen korreláló párok vannak
 
 ---
 `CorrelationCalculator` osztály metódusa(i):
@@ -169,9 +167,14 @@ config_defending = {
 - `run`: Futtatja a `calculate_basis_variance` metódust
 
 ---
+
+`CorrelationUpdater` osztály metódusa(i):
+- `calculate_correlation`: Kiszámolja a korrelációkat a `BasisVarianceCalculator` és a `CorrelationCalculator` osztály segítségével
+
+---
 `LogRatioVarianceCalculator` osztály metódusai:
 - `calc_log_ratio_var`: Kiszámolja a log-ratio-k szórását. ([2. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#2-l%C3%A9p%C3%A9s))
-- `run`: Futtatja a `regenerate_data_with_dirichlet` metódusokat.
+- `run`: Futtatja a `calc_log_ratio_var` metódust.
 
 ---
 
