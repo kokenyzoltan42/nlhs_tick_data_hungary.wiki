@@ -182,3 +182,28 @@ config_defending = {
 # Kiegészítés
 
 - [SparCC algoritmust debütáló cikk](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002687#s2)
+
+## A csúcsmanipulációról kicsit bővebben
+
+A csúcsmanipulációnak két verziója lett implementálva:
+- 'attacking' - csúcseltávolítás
+- 'defending' - csúcshozzáadás
+
+A következő két fejezetben ennek a két típusnak a leírása olvasható.
+
+### 'Attacking'
+
+Ezt a típusú csúcsmanipulációt úgy kezdjük, hogy kiválasztjuk, hogy milyen stratégia alapján távolítjuk el a csúcsokat. A következők lettek implementálva:
+- `random`: Véletlenszerűen kiválasztunk egy csúcsot és azt eltávolítjuk.
+- `betweenness` és `degree`: Az iteráció előtt kiszámoljuk a csúcsokhoz tartozó betweenness/degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
+- `cascading_betweenness` és `cascading_degree`: Itt annyi a különbség, hogy nem csak az elején, hanem minden egyes iterációnál újra kiszámoljuk mindegyik csúcshoz a betweenness/degree centrality értékeket és eltávolítjuk a legnagyobbat.
+
+A csúcsok eltávolítása kapcsán kíváncsiak vagyunk arra, hogy milyen mértékben sérül a hálózat stabilitása. Ennek meghatározásához minden egyes iterációnál kiszámoljuk a 'connectivity loss' értéket.
+
+Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az implementációban úgy határoztuk meg a `connectivity loss`-t, hogy az iteráció előtt kiszámoltuk a legnagyobb összefüggő komponens (LCC) méretét ($I$), majd minden egyes csúcseltávolítás után újra meghatároztuk ezt az értéket ($C$) és lementettük a következő értéket:
+
+$$\mathrm{connectivity}\;\; \mathrm{loss} = \dfrac{I - C}{I}$$
+
+Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$.
+
+### 'Defending'
