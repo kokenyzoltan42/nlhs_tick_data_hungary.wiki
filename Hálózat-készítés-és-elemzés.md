@@ -200,10 +200,23 @@ Ezt a típusú csúcsmanipulációt úgy kezdjük, hogy kiválasztjuk, hogy mily
 
 A csúcsok eltávolítása kapcsán kíváncsiak vagyunk arra, hogy milyen mértékben sérül a hálózat stabilitása. Ennek meghatározásához minden egyes iterációnál kiszámoljuk a 'connectivity loss' értéket.
 
-Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az implementációban úgy határoztuk meg a `connectivity loss`-t, hogy az iteráció előtt kiszámoltuk a legnagyobb összefüggő komponens (LCC) méretét ($I$), majd minden egyes csúcseltávolítás után újra meghatároztuk ezt az értéket ($C$) és lementettük a következő értéket:
+Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az implementációban úgy határoztuk meg a '_connectivity loss_'-t, hogy az iteráció előtt kiszámoltuk a legnagyobb összefüggő komponens (LCC) méretét ($I$), majd minden egyes csúcseltávolítás után újra meghatároztuk ezt az értéket ($C$) és lementettük a következő értéket:
 
-$$\mathrm{connectivity}\;\; \mathrm{loss} = \dfrac{I - C}{I}$$
+$$\mathrm{connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 
-Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$.
+Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$. (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáltuk)
 
 ### 'Defending'
+
+A csúcsok hozzáadásánál már több paraméterünk van:
+- `k`: Egy újonnan hozzáadott csúcsot hány már létező csúccsal akarjuk összekötni
+- `iterations`: Hány csúcsot adjunk hozzá a hálózathoz
+- `metric`: Milyen metrikát alkalmazzunk (APL és LCC van implementálva)
+
+A csúcsok hozzáadásánál csak egy stratégia lett implementálva: `random`.
+
+Első lépésként még az iteráció előtt meg kell határoznunk a hálózatban lévő súlyok minimumát és maximumát.
+
+Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db szomszédot, amikkel összekötjük az új csúcsot. Az élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere a legkisebb és a legnagyobb súly)
+
+Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterek közötti hálózati metrikát. Jelenleg két ilyen metrika van leimplementálva: APL (Average Path Length) és LCC (Largest Connected Component)
