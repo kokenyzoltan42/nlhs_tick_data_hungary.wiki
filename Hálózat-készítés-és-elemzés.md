@@ -79,7 +79,7 @@ config_defending = {
 
 `NodeManipulator` osztály metódusai:
 
-Ennnek az osztálynak részletesebb működéséről ebben a fejezetben lehet olvasni.
+Ennnek az osztálynak részletesebb működéséről [ebben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-k%C3%A9sz%C3%ADt%C3%A9s-%C3%A9s-elemz%C3%A9s#a-cs%C3%BAcsmanipul%C3%A1ci%C3%B3r%C3%B3l-kicsit-b%C5%91vebben) a fejezetben lehet olvasni.
 
 - `run_simulation`: Konfigurációs paraméterek szimuláció futtatása (`run_defending`, vagy `run_attacking`)
 - `run_defending`: Minden egyes iterációnál hozzáad egy csúcsot a gráfhoz és kiszámolja a konfigurációs paraméter szerinti értéket (pl. APL, vagy LCC)
