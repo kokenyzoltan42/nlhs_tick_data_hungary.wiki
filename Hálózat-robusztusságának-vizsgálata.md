@@ -1,25 +1,28 @@
-# Hálózat robosztusságának vizsgálatának leírása
+# Hálózat robosztusságának és perkolációs küszöbének vizsgálatának leírása
 
 Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.
 
-A robosztusság
+- **Robusztusság**: Egy hálózat mennyire képes ellenállni a célzott támadásoknak (vagy véletlenszerű hibáknak), és mennyire őrzi meg a összefüggőségét ilyen események után is.
+- **Perkoláicós küszöb**: Az a határ, amelynél először kialakul egy összefüggő klaszter, amely átér az egész rendszeren.
 
-A következő két fejezetben ennek a két típusnak a leírása olvasható.
+((Lehet nem elég pontosak még a definícióim))
 
-### 'Attacking'
 
-Ezt a típusú csúcsmanipulációt úgy kezdjük, hogy kiválasztjuk, hogy milyen stratégia alapján távolítjuk el a csúcsokat. A következők lettek implementálva:
+## Robusztusság vizsgálata
+
+A hálózat robusztusságát célzott támadásokkal figyeljük meg. A következő stratégiák lettek implementálva:
+
 - `random`: Véletlenszerűen kiválasztunk egy csúcsot és azt eltávolítjuk.
-- `initial_betweenness` és `initial_degree`: Az iteráció előtt kiszámoljuk a csúcsokhoz tartozó betweenness/degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
-- `cascading_betweenness` és `cascading_degree`: Itt annyi a különbség, hogy nem csak az elején, hanem minden egyes iterációnál újra kiszámoljuk mindegyik csúcshoz a betweenness/degree centrality értékeket és eltávolítjuk a legnagyobbat.
+- `initial_betweenness` és `initial_degree`: Az iteráció elején kiszámoljuk a csúcsokhoz tartozó betweenness / degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
+- `cascading_betweenness` és `cascading_degree`: Itt annyi a különbség, hogy nem csak az elején, hanem minden egyes iterációnál újra kiszámoljuk mindegyik csúcshoz a betweenness/degree centrality értékeket és eltávolítjuk a legnagyobb ilyen értékkel rendelkező csúcsot.
 
-A csúcsok eltávolítása kapcsán kíváncsiak vagyunk arra, hogy milyen mértékben sérül a hálózat stabilitása. Ennek meghatározásához minden egyes iterációnál kiszámoljuk a 'connectivity loss' értéket.
+A csúcsok eltávolítása kapcsán kíváncsiak vagyunk arra, hogy milyen mértékben sérül a hálózat stabilitása. Ennek meghatározásához minden egyes iterációnál kiszámoljuk a 'Connectivity Loss' értéket.
 
-Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az implementációban úgy határoztuk meg a '_connectivity loss_'-t, hogy az iteráció előtt kiszámoltuk a legnagyobb összefüggő komponens (LCC) méretét ($I$), majd minden egyes csúcseltávolítás után újra meghatároztuk ezt az értéket ($C$) és lementettük a következő értéket:
+Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az implementációban a következőképpen definiáltuk: az iteráció előtt kiszámoltuk a legnagyobb összefüggő komponens (LCC) méretét ($I$, mint _initial_), majd minden egyes csúcseltávolítás után újra meghatároztuk ezt az értéket ($C$, mint _current_) és lementettük a következő értéket:
 
 $$\mathrm{connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 
-Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$. (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáltuk)
+Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$. (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáljuk)
 
 ### 'Defending'
 
