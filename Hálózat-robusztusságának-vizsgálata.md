@@ -3,12 +3,13 @@
 Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.
 
 - **Robusztusság**: Egy hálózat mennyire képes ellenállni a célzott támadásoknak (vagy véletlenszerű hibáknak), és mennyire őrzi meg a összefüggőségét ilyen események után is.
-- **Perkoláicós küszöb**: Az a határ, amelynél először kialakul egy összefüggő klaszter, amely átér az egész rendszeren.
+- **Perkolációs küszöb**: Az a határ, amelynél először kialakul egy összefüggő klaszter, amely átér az egész rendszeren. ([Wikipédia](https://en.wikipedia.org/wiki/Percolation_threshold))
+
 
 ((Lehet nem elég pontosak még a definícióim))
 
 
-## Robusztusság vizsgálata
+## Robusztusság vizsgálata (_Node Attacking_)
 
 A hálózat robusztusságát célzott támadásokkal figyeljük meg. A következő stratégiák lettek implementálva:
 
@@ -24,20 +25,20 @@ $$\mathrm{connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 
 Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$. (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáljuk)
 
-### 'Defending'
+## Perkolációs küszöb (keresése és) vizsgálata (_Node Defending_)
 
-A csúcsok hozzáadásánál már több paraméterünk van:
+A perkolációs küszöböt úgy keressük meg, hogy csúcsokat adunk hozzá hálózathoz. 
+
+A csúcsok hozzáadásánál a következő paramétereket állíthatjuk:
 - `num_of_connections`: Egy újonnan hozzáadott csúcsot hány már létező csúccsal akarjuk összekötni
-- `nodes_to_add`: Hány csúcsot adjunk hozzá a hálózathoz
-- `metric`: Milyen metrikát alkalmazzunk (APL és LCC van implementálva)
+- `nodes_to_add`: Hány csúcsot adjunk hozzá a hálózathoz összesen
+- `metric`: Milyen metrika alapján elemezzük minden iterációnál a hálózatot (APL és LCC van implementálva)
 
-A csúcsok hozzáadásánál csak egy stratégia lett implementálva: `random`.
+Első lépésként még az iteráció előtt meg kell határoznunk a hálózatban lévő élek súlyainak minimumát és maximumát ($m$ és $M$).
 
-Első lépésként még az iteráció előtt meg kell határoznunk a hálózatban lévő súlyok minimumát és maximumát.
+Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db már hálózatban lévő csúcsot, amikkel összekötjük az új $k$ db csúcsot. Az újonnan hozzáadott csúcsokból kiinduló élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere $m$ és $M$)
 
-Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db szomszédot, amikkel összekötjük az új csúcsot. Az élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere a legkisebb és a legnagyobb súly)
-
-Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterek közötti hálózati metrikát. Jelenleg két ilyen metrika van leimplementálva: APL (Average Path Length) és LCC (Largest Connected Component)
+Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterbeli hálózati metrikát. Jelenleg két ilyen metrika van implementálva: APL (Average Path Length) és LCC (Largest Connected Component)
 
 
 # Implementációs diagram
