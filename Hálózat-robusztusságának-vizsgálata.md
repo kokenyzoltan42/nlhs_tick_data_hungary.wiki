@@ -1,6 +1,6 @@
 # Hálózat robosztusságának és perkolációs küszöbének vizsgálatának leírása
 
-Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.
+(Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.)
 
 - **Robusztusság**: Egy hálózat mennyire képes ellenállni a célzott támadásoknak (vagy véletlenszerű hibáknak), és mennyire őrzi meg a összefüggőségét ilyen események után is.
 - **Perkolációs küszöb**: Az a határ, amelynél először kialakul egy összefüggő klaszter, amely átér az egész rendszeren. ([Wikipédia](https://en.wikipedia.org/wiki/Percolation_threshold))
@@ -43,7 +43,7 @@ Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs 
 
 # Implementációs diagram
 
-![node_manipulation_implementation_diagram drawio(1)](https://github.com/user-attachments/assets/53b20604-dec2-4b96-a9de-daadb2c90746)
+![node_manipulation_implementation_diagram drawio(2)](https://github.com/user-attachments/assets/1571bffd-1173-45c3-b4ab-f7df13c1fcb7)
 
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
