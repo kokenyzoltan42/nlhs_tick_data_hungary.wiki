@@ -23,7 +23,7 @@ Az irodalomban nem igazán van expliciten definiálva ez a fogalom. Ebben az imp
 
 $$\mathrm{Connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 
-Ez az érték egy $0$ és $1$ közötti szám lesz. Az iteráció kezdetében $0$, a végén $1$. (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáljuk)
+(Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáljuk)
 
 ## Perkolációs küszöb (keresése és) vizsgálata (_Node Defending_)
 
@@ -84,13 +84,21 @@ config_defending = {
 
 `NodeManipulator` osztály metódusa(i):
 
+- `run`: A konfigurációs paraméterek (`config`) szerint példányosítja vagy a `NodeAttacker`, vagy a `NodeDefender` osztályt, majd futtatja `run` nevű metódusát. Visszatérési értéke a példányosított osztály `results` tagváltozójának értéke.
+
 ---
 
 `NodeAttacker` osztály metódusa(i):
 
+- `run`: Végrehajtja a [Robusztusság vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#robusztuss%C3%A1g-vizsg%C3%A1lata-node-attacking) című bekezdésnél tárgyalt algoritmust. Ehhez a `NodeRemover` osztályt példányosítja
+
 ---
 
 `NodeRemover` osztály metódusai:
+
+- `get_removal_order`: Meghatározza a csúcsok eltávolításának sorrendjét (amennyiben szükséges)
+- `select_nodes_to_remove`: A konfigurációs paraméterek alapján eltávolít egy csúcsot a hálózatból
+- `run`: Futtatja a `get_removal_order` metódust. Majd amíg van csúcs a hálózatban, futtatja a `select_nodes_to_remove` metódust és a connectivity loss kiszámításához példányosítja a `MetricCalculator` osztályt 
 
 ---
 
@@ -99,6 +107,10 @@ config_defending = {
 ---
 
 `MetricCalculator` osztály metódusa(i):
+
+---
+
+A `NetworkAnalyzer`-ről a [Hálózat készítés és elemzés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-k%C3%A9sz%C3%ADt%C3%A9s-%C3%A9s-elemz%C3%A9s) Wiki oldalon lehet olvasni
 
 ---
 
