@@ -43,6 +43,9 @@ Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs 
 
 # Implementációs diagram
 
+![node_manipulation_implementation_diagram drawio(1)](https://github.com/user-attachments/assets/53b20604-dec2-4b96-a9de-daadb2c90746)
+
+
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
 
 # Magyarázat
