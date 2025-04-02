@@ -97,7 +97,7 @@ config_defending = {
 `NodeRemover` osztály metódusai:
 
 - `get_removal_order`: Meghatározza a csúcsok eltávolításának sorrendjét (amennyiben szükséges). Ehhez a `MetricCalculator` osztályt példányosítja
-- `select_nodes_to_remove`: A konfigurációs paraméterek alapján eltávolít egy csúcsot a hálózatból
+- `select_nodes_to_remove`: Az `attack_type` konfigurációs paraméter alapján eltávolít egy csúcsot a hálózatból
 - `run`: Futtatja a `get_removal_order` metódust. Majd amíg van csúcs a hálózatban, futtatja a `select_nodes_to_remove` metódust és a connectivity loss kiszámításához példányosítja a `MetricCalculator` osztályt 
 
 ---
@@ -112,7 +112,7 @@ config_defending = {
 
 - `determine_weight_range`: Meghatározza a legkisebb és a legnagyobb súlyú éleket és lementi a súlyukat
 - `add_new_node`: Új csúcs hozzáadása
-- `connect_to_existing_nodes`: Az újonnan hozzáadott csúcsot összeköti `num_of_connections` számú csúccsal
+- `connect_to_existing_nodes`: Az újonnan hozzáadott csúcsot összeköti `num_of_connections` db csúccsal
 - `run`: Futtatja először a `determine_weight_range`, majd egy `for` ciklusban futtatja `nodes_to_add` db alkalommal az `add_new_node` és a `connect_to_existing_nodes` metódusokat és példányosítja a `MetricCalculator` osztályt a metrikák meghatározásához
 
 ---
