@@ -36,7 +36,7 @@ A csúcsok hozzáadásánál a következő paramétereket állíthatjuk:
 
 Első lépésként még az iteráció előtt meg kell határoznunk a hálózatban lévő élek súlyainak minimumát és maximumát ($m$ és $M$).
 
-Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db már hálózatban lévő csúcsot, amikkel összekötjük az új $k$ db csúcsot. Az újonnan hozzáadott csúcsokból kiinduló élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere $m$ és $M$)
+Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db, már a hálózatban lévő csúcsot, amikkel összekötjük az új csúcsot. Az újonnan hozzáadott csúcsokból kiinduló élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere $m$ és $M$)
 
 Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterbeli hálózati metrikát. Jelenleg két ilyen metrika van implementálva: APL (Average Path Length) és LCC (Largest Connected Component)
 
@@ -66,12 +66,12 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 
 ```python
 config_attacking = {
-        'manipulation_type': 'attacking',  # Csúcsmanipuláció típusa - Csúcs eltávolítás
+        'manipulation_type': 'attacking',  # Csúcs eltávolítás
         'attack_type': 'cascading_degree'  # Stratégia
     }
 
 config_defending = {
-        'manipulation_type': 'defending',  # Csúcsmanipuláció típusa - Csúcs hozzáadás
+        'manipulation_type': 'defending',  # Csúcs hozzáadás
         'nodes_to_add': 50,  # Hányszor adjunk hozzá csúcsot
         'num_of_connections': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
         'metric': 'APL'  # Metrika
@@ -90,13 +90,13 @@ config_defending = {
 
 `NodeAttacker` osztály metódusa(i):
 
-- `run`: Végrehajtja a [Robusztusság vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#robusztuss%C3%A1g-vizsg%C3%A1lata-node-attacking) című bekezdésnél tárgyalt algoritmust. Ehhez a `NodeRemover` osztályt példányosítja
+- `run`: Végrehajtja a [Robusztusság vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#robusztuss%C3%A1g-vizsg%C3%A1lata-node-attacking) című bekezdésnél tárgyalt algoritmust a `NodeRemover` osztály példányosításával
 
 ---
 
 `NodeRemover` osztály metódusai:
 
-- `get_removal_order`: Meghatározza a csúcsok eltávolításának sorrendjét (amennyiben szükséges)
+- `get_removal_order`: Meghatározza a csúcsok eltávolításának sorrendjét (amennyiben szükséges). Ehhez a `MetricCalculator` osztályt példányosítja
 - `select_nodes_to_remove`: A konfigurációs paraméterek alapján eltávolít egy csúcsot a hálózatból
 - `run`: Futtatja a `get_removal_order` metódust. Majd amíg van csúcs a hálózatban, futtatja a `select_nodes_to_remove` metódust és a connectivity loss kiszámításához példányosítja a `MetricCalculator` osztályt 
 
@@ -104,9 +104,27 @@ config_defending = {
 
 `NodeDefender` osztály metódusa(i):
 
+- `run`: Futtatja a [Perkolációs küszöb vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#perkol%C3%A1ci%C3%B3s-k%C3%BCsz%C3%B6b-keres%C3%A9se-%C3%A9s-vizsg%C3%A1lata-node-defending) című bekezdésnél tárgyalt algoritmust a `NodeAdder` osztály példányosításával
+
+---
+
+`NodeAdder` osztály metódusa(i):
+
+- `determine_weight_range`: Meghatározza a legkisebb és a legnagyobb súlyú éleket és lementi a súlyukat
+- `add_new_node`: Új csúcs hozzáadása
+- `connect_to_existing_nodes`: Az újonnan hozzáadott csúcsot összeköti `num_of_connections` számú csúccsal
+- `run`: Futtatja először a `determine_weight_range`, majd egy `for` ciklusban futtatja `nodes_to_add` db alkalommal az `add_new_node` és a `connect_to_existing_nodes` metódusokat és példányosítja a `MetricCalculator` osztályt a metrikák meghatározásához
+
 ---
 
 `MetricCalculator` osztály metódusa(i):
+
+(ez legyen statikus osztály?)
+
+- `calc_lcc`: kiszámolja a Largest Connected Component méretét
+- `calc_connectivity_loss`: Kiszámolja a connectivity loss-t
+- `calc_node_defending_metric`: Kiszámolja a csúcsok hozzáadásánál használt metrikák egyikét (`config` szerint, pl. APL)
+- `calc_centrality`: Meghatározza a hálózat minden csúcsának betweenness / degree centrality értékét
 
 ---
 
