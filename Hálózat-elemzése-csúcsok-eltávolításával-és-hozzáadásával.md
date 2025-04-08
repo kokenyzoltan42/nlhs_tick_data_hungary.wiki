@@ -87,7 +87,7 @@ config_defending = {
 
 `NodeAttacker` osztály metódusa(i):
 
-- `run`: Végrehajtja a [asd](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Hálózat-elemzése-csúcsok-eltávolításával-és-hozzáadásával#robusztusság-vizsgálata-csúcsok-eltávolításával-node-attacking) című bekezdésnél tárgyalt algoritmust a `NodeRemover` osztály példányosításával
+- `run`: Végrehajtja a [Robusztusság vizsgálata csúcsok eltávolításával](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Hálózat-elemzése-csúcsok-eltávolításával-és-hozzáadásával#robusztusság-vizsgálata-csúcsok-eltávolításával-node-attacking) című bekezdésnél tárgyalt algoritmust a `NodeRemover` osztály példányosításával
 
 ---
 
@@ -101,7 +101,7 @@ config_defending = {
 
 `NodeDefender` osztály metódusa(i):
 
-- `run`: Futtatja a [Perkolációs küszöb vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#perkol%C3%A1ci%C3%B3s-k%C3%BCsz%C3%B6b-keres%C3%A9se-%C3%A9s-vizsg%C3%A1lata-node-defending) című bekezdésnél tárgyalt algoritmust a `NodeAdder` osztály példányosításával
+- `run`: Futtatja a [Robusztusság vizsgálata csúcsok hozzáadásával](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Hálózat-elemzése-csúcsok-eltávolításával-és-hozzáadásával#robusztusság-vizsgálata-csúcsok-hozzáadásával-node-defending) című bekezdésnél tárgyalt algoritmust a `NodeAdder` osztály példányosításával
 
 ---
 
