@@ -71,7 +71,7 @@ config_defending = {
         'manipulation_type': 'defending',  # Csúcs hozzáadás
         'nodes_to_add': 50,  # Hányszor adjunk hozzá csúcsot
         'num_of_connections': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
-        'metric': 'APL'  # Metrika
+        'defending_metric': 'APL'  # Metrika
     }
 ```
 
