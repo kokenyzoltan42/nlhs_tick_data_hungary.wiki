@@ -87,7 +87,7 @@ config_defending = {
 
 `NodeAttacker` osztály metódusa(i):
 
-- `run`: Végrehajtja a [Robusztusság vizsgálata](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-robusztuss%C3%A1g%C3%A1nak-vizsg%C3%A1lata/_edit#robusztuss%C3%A1g-vizsg%C3%A1lata-node-attacking) című bekezdésnél tárgyalt algoritmust a `NodeRemover` osztály példányosításával
+- `run`: Végrehajtja a [asd](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/Hálózat-elemzése-csúcsok-eltávolításával-és-hozzáadásával/robusztusság-vizsgálata-csúcsok-eltávolításával-node-attacking) című bekezdésnél tárgyalt algoritmust a `NodeRemover` osztály példányosításával
 
 ---
 
