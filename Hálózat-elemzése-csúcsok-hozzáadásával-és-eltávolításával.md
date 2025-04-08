@@ -30,7 +30,7 @@ $$\mathrm{Connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 A perkolációs küszöböt úgy keressük meg, hogy csúcsokat adunk hozzá hálózathoz. 
 
 A csúcsok hozzáadásánál a következő paramétereket állíthatjuk:
-- `num_of_connections`: Egy újonnan hozzáadott csúcsot hány már létező csúccsal akarjuk összekötni
+- `num_of_connections`: Egy újonnan hozzáadott csúcsot hány darab már létező csúccsal akarjuk összekötni
 - `nodes_to_add`: Hány csúcsot adjunk hozzá a hálózathoz összesen
 - `metric`: Milyen metrika alapján elemezzük minden iterációnál a hálózatot (APL és LCC van implementálva)
 
@@ -38,7 +38,7 @@ Első lépésként még az iteráció előtt meg kell határoznunk a hálózatba
 
 Ezt követően minden egyes csúcs hozzáadásánál véletlenszerűen kiválasztunk $k$ db, már a hálózatban lévő csúcsot, amikkel összekötjük az új csúcsot. Az újonnan hozzáadott csúcsokból kiinduló élek súlyát egyenletes eloszlásbeli mintavétel alapján határozzuk meg. (Az egyenletes eloszlás két paramétere $m$ és $M$)
 
-Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterbeli hálózati metrikát. Jelenleg két ilyen metrika van implementálva: APL (Average Path Length) és LCC (Largest Connected Component)
+Továbbá minden egyes csúcs hozzáadásánál kiszámoljuk az konfigurációs paraméterbeli (`config`) hálózati metrikát. Jelenleg két ilyen metrika van implementálva: APL (Average Path Length) és LCC (Largest Connected Component)
 
 
 # Implementációs diagram
@@ -57,6 +57,7 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
         - network_analyzer.py
         - node_manipulation:
             - metric_calculator.py
+            - node_adder.py
             - node_attacker.py
             - node_defender.py
             - node_manipulator.py
@@ -98,7 +99,7 @@ config_defending = {
 
 - `get_removal_order`: Meghatározza a csúcsok eltávolításának sorrendjét (amennyiben szükséges). Ehhez a `MetricCalculator` osztályt példányosítja
 - `select_nodes_to_remove`: Az `attack_type` konfigurációs paraméter alapján eltávolít egy csúcsot a hálózatból
-- `run`: Futtatja a `get_removal_order` metódust. Majd amíg van csúcs a hálózatban, futtatja a `select_nodes_to_remove` metódust és a connectivity loss kiszámításához példányosítja a `MetricCalculator` osztályt 
+- `run`: Futtatja a `get_removal_order` metódust. Majd amíg van csúcs a hálózatban, futtatja a `select_nodes_to_remove` metódust és a connectivity loss kiszámításához példányosítja a `MetricCalculator` osztályt addig, amíg van csúcs a hálózatban.
 
 ---
 
