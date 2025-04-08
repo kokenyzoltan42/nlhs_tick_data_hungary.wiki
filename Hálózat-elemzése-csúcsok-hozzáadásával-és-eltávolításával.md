@@ -1,17 +1,13 @@
-# Hálózat robosztusságának és perkolációs küszöbének vizsgálatának leírása
+# Hálózat robosztusságának vizsgálata
 
 (Inspirálta a [TIGER](https://github.com/safreita1/TIGER) python csomag.)
 
 - **Robusztusság**: Egy hálózat mennyire képes ellenállni a célzott támadásoknak (vagy véletlenszerű hibáknak), és mennyire őrzi meg a összefüggőségét ilyen események után is.
-- **Perkolációs küszöb**: Az a határ, amelynél először kialakul egy összefüggő klaszter, amely átér az egész rendszeren. ([Wikipédia](https://en.wikipedia.org/wiki/Percolation_threshold))
 
 
-((Lehet nem elég pontosak még a definícióim))
+## Robusztusság vizsgálata csúcsok eltávolításával (_Node Attacking_)
 
-
-## Robusztusság vizsgálata (_Node Attacking_)
-
-A hálózat robusztusságát célzott támadásokkal figyeljük meg. A következő stratégiák lettek implementálva:
+A hálózat robusztusságát megfigyelhetjük célzott támadásokkal. A következő stratégiák lettek implementálva:
 
 - `random`: Véletlenszerűen kiválasztunk egy csúcsot és azt eltávolítjuk.
 - `initial_betweenness` és `initial_degree`: Az iteráció elején kiszámoljuk a csúcsokhoz tartozó betweenness / degree centrality értékeket és csökkenő sorrendbe redezzük őket. Ezen sorrend szerint távolítjuk el a csúcsokat.
@@ -25,9 +21,9 @@ $$\mathrm{Connectivity}\space \mathrm{loss} = \dfrac{I - C}{I}$$
 
 (Ha $I = 0$, akkor a connectivity loss-t $0$-nak definiáljuk)
 
-## Perkolációs küszöb (keresése és) vizsgálata (_Node Defending_)
+## Robusztusság vizsgálata csúcsok hozzáadásával (_Node Defending_)
 
-A perkolációs küszöböt úgy keressük meg, hogy csúcsokat adunk hozzá hálózathoz. 
+A hálózat robusztusságának egy másik vizsgálata módja a csúcsok hozzáadása.
 
 A csúcsok hozzáadásánál a következő paramétereket állíthatjuk:
 - `num_of_connections`: Egy újonnan hozzáadott csúcsot hány darab már létező csúccsal akarjuk összekötni
