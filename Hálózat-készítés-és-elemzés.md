@@ -12,7 +12,6 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
 - network:
     - network_analyzing:
         - network_analyzer.py
-        - node_manipulator.py
     - network_creation:
         - network_creator.py
     - network_preparation:
@@ -58,41 +57,8 @@ config = {
 }
 ```
 
-### Példák a `NodeManipulator` osztály `config` argumentumára:
-
-```python
-config_attacking = {
-        'manipulation_type': 'attacking',  # Csúcsmanipuláció típusa - Csúcs eltávolítás
-        'attack_type': 'cascading_degree'  # Stratégia
-    }
-
-config_defending = {
-        'manipulation_type': 'defending',  # Csúcsmanipuláció típusa - Csúcs hozzáadás
-        'nodes_to_add': 50,  # Hányszor adjunk hozzá csúcsot
-        'num_of_connections': 2,  # Egy-egy iterációnál a hozzáadott csúcsot hány másik csúcshoz kössük hozzá
-        'metric': 'APL'  # Metrika
-    }
-```
-
 
 # Osztályok metódusai
-
-`NodeManipulator` osztály metódusai:
-
-Ennnek az osztálynak részletesebb működéséről [ebben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/H%C3%A1l%C3%B3zat-k%C3%A9sz%C3%ADt%C3%A9s-%C3%A9s-elemz%C3%A9s#a-cs%C3%BAcsmanipul%C3%A1ci%C3%B3r%C3%B3l-kicsit-b%C5%91vebben) a fejezetben lehet olvasni.
-
-- `run_simulation`: Konfigurációs paraméterek szimuláció futtatása (`run_defending`, vagy `run_attacking`)
-- `run_defending`: Minden egyes iterációnál hozzáad egy csúcsot a gráfhoz és kiszámolja a konfigurációs paraméter szerinti értéket (pl. APL, vagy LCC)
-- `run_attacking`: A konfigurációs paraméterek szerinti stratégia alapján távolítja el a csúcsokat és számolja ki a 'connectivity loss'-t
-- `_determine_weight_range`: Meghatározza a hálózatban lévő legkisebb és legnagyobb értékű súlyt
-- `_add_new_node`: Hozzáad egy csúcsot a hálózathoz
-- `_connect_to_existing_nodes`: Az újonnan hozzáadott csúcsot összeköto a konfigurációs paraméterek között megadott számú csúccsal
-- `_compute_metric`: A konfigurációs paraméterek szerinti metrikát számolja ki a hálózaton
-- `_compute_lcc`: Kiszámolja a legnagyobb összefüggő komponens méretét
-- `_get_removal_order`: Amennyiben a konfigurációs paraméterek szerinti stratégia megköveteli, meghatározza azt a sorrendet, ami alapján eltávolítja a csúcsokat a hálózatból
-- `_select_node_to_remove`: KIválasztja az eltávolítandó csúcs indexét.
-
----
 
 `NetworkAnalyzer` osztály metódusai:
 
