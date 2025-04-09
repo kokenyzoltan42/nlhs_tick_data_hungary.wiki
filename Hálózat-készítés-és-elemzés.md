@@ -115,7 +115,7 @@ config = {
 - `estimate_component_fractions`: Az eredeti adat mintavételezése Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
 - `save_resampled_data`: Lementi a MAP becsléssel kapott adatmátrixot
 - `save_correlation_matrix`: Lementi a korrelációs mátrixot. (Csak egy-egy iteráció végén történik mentés)
-- `run`: Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredmények mediánjával tér vissza. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `CorrelationUpdater`, `StronglyCorrelatedPairHandler`
+- `run`: Példányosítja a `SparCCResult` osztályt. Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredményeket a `SparCCResult` attribútumaiba menti, és végül a `SparCCResult példányával tér vissza`. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `CorrelationUpdater`, `StronglyCorrelatedPairHandler`
 
 ---
 
@@ -126,6 +126,7 @@ config = {
 - `update_correlation_matrix`: Frissíti a korrelációs mátrixot
 - `find_new_excluded_pair`: Megkeresi a legerősebben korreláló párt.
 - `exclude_component`: Kizárja az elemzésből azokat a komponenseket, ahol csak erősen korreláló párok vannak
+    - Túl sok komponens kizárása esetén megállítja az algoritmust és visszatér a CLR értékével (ez a lépés a [ebben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/pull/13) a PR-ban lett implementálva)
 
 ---
 `CorrelationCalculator` osztály metódusa(i):
@@ -140,7 +141,8 @@ config = {
 ---
 
 `CorrelationUpdater` osztály metódusa(i):
-- `calculate_correlation`: Kiszámolja a korrelációkat a `BasisVarianceCalculator` és a `CorrelationCalculator` osztály segítségével
+- `calculate_correlation`: Kiszámolja a korrelációkat a `BasisVarianceCalculator` és a `CorrelationCalculator` osztály segítségével.
+    - [Ebben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/pull/11) a PR-ban történt módosítások alapján a korrelációk kiszámolásához a "kizáró iteráció" [5. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#5-l%C3%A9p%C3%A9s) előtti $T$ mátrixot használjuk
 
 ---
 `LogRatioVarianceCalculator` osztály metódusai:
