@@ -2,7 +2,7 @@ A következő implementációs diagramnak (és a hozzátartozó leírásnak) kö
 
 # Implementációs diagram
 
-![halozatelemzes_implmentacio drawio (4)](https://github.com/user-attachments/assets/8198bb3a-2ded-4bd0-a465-3353e73dba16)
+![halozatelemzes_implmentacio drawio(5)](https://github.com/user-attachments/assets/c4b5f2f7-6895-4385-bcc6-6907705cdaa2)
 
 
 Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az `A` osztály példányosításra kerül a `B` osztályban.
@@ -19,9 +19,11 @@ Az `A` osztályból `B` osztályba pontosan akkor mutat szaggatott nyíl, ha az 
         - general_network_preprocessor.py
     - sparcc:
         - basis_variance_calculator.py
+        - clr_calculator.py
         - correlation_calculator.py
         - correlation_updater.py
         - log_ratio_variance_calculator.py
+        - sparcc_result.py
         - sparcc_runner.py
         - strongly_correlated_pair_handler.py
     - utils:
@@ -110,11 +112,15 @@ config = {
 - `select_type`: Kiválasztja azokat az oszlopokat, amiben a megadott ivar neve van
 
 ---
+`SparCCResult` metódusai:
+
+- `save_iteration_data`: Lementi a korrelációs mátrixokat minden iterációnál egy dictionary-be. (Ha CLR-el jött ki az eredmény, akkor a dictionary `clr_run` kulcsa `True` értéket tartalmaz, különben `False`)
+- `save_resampled_data`: Lementi a MAP becsléssel kapott adatmátrixot
+
+---
 `SparCCRunner` osztály metódusai:
 
 - `estimate_component_fractions`: Az eredeti adat mintavételezése Dirichlet-eloszlás szerint ([1. lépés](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#1-l%C3%A9p%C3%A9s))
-- `save_resampled_data`: Lementi a MAP becsléssel kapott adatmátrixot
-- `save_correlation_matrix`: Lementi a korrelációs mátrixot. (Csak egy-egy iteráció végén történik mentés)
 - `run`: Példányosítja a `SparCCResult` osztályt. Kiszámolja a korrelációkat `n_iter` alkalommal, majd az eredményeket a `SparCCResult` attribútumaiba menti, és végül a `SparCCResult példányával tér vissza`. A korrelációkat a következő osztályok példányosításával teszi meg (ebben a sorrendben): `LogRatioVarianceCalculator`, `CorrelationUpdater`, `StronglyCorrelatedPairHandler`
 
 ---
@@ -127,6 +133,14 @@ config = {
 - `find_new_excluded_pair`: Megkeresi a legerősebben korreláló párt.
 - `exclude_component`: Kizárja az elemzésből azokat a komponenseket, ahol csak erősen korreláló párok vannak
     - Túl sok komponens kizárása esetén megállítja az algoritmust és visszatér a CLR értékével (ez a lépés a [ebben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/pull/13) a PR-ban lett implementálva)
+
+---
+
+`CLRCalculator` metódusai:
+
+- `calc_clr`: elvégzi a centralizált logaritmus transzformációt az adaton
+- `run_clr`: futtatja a `calc_clr` metódust és az eredményen kiszámolja a (Pearson-féle) korrelációsegyütthatókat
+- `run`: Futtatja a `run_clr` metódust
 
 ---
 `CorrelationCalculator` osztály metódusa(i):
