@@ -138,7 +138,7 @@ config = {
 
 `CLRCalculator` metódusai:
 
-- `calc_clr`: elvégzi a centralizált logaritmus transzformációt az adaton
+- `calc_clr`: elvégzi a centralizált logaritmus hányados (CLR) transzformációt az adaton
 - `run_clr`: futtatja a `calc_clr` metódust és az eredményen kiszámolja a (Pearson-féle) korrelációsegyütthatókat
 - `run`: Futtatja a `run_clr` metódust
 
