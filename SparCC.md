@@ -60,7 +60,7 @@ Bár ez a lépés nem igényelne különösebb magyarázatot, de annyit még ér
 
 Az első szekcióban leírt lépéssorozat elég részletes, ezért itt csak a [3. lépésben](https://github.com/kokenyzoltan42/nlhs_tick_data_hungary/wiki/SparCC#3-lépés) említett $H$ mátrixról lesz szó.
 
-Az $H$ mátrix efféle meghatározása kényelmes számunkra, mivel ha ki kell zárnunk egy-egy párt, akkor azt ezen mátrixon keresztül tehetjük meg. Ha a legerősebb korreláció a 2. és 5. baktérium között van, akkor kivonunk egyet $m_{2,5}$, $m_{5,2}$, $m_{2,2}$, $m_{5,5}$-ből.
+Az $H$ mátrix efféle meghatározása kényelmes számunkra, mivel ha ki kell zárnunk egy-egy párt, akkor azt ezen mátrixon keresztül tehetjük meg. Ha a legerősebb korreláció a 2. és 5. baktérium között van, akkor kivonunk egyet $h_{2,5}$, $h_{5,2}$, $h_{2,2}$, $h_{5,5}$-ből.
 
 Ha egy komponenst (baktériumot) ki kell zárnunk az elemzésből, akkor a $T$ mátrix esetén lenullázuk az ahhoz a komponenshez tartozó sort, oszlopot. Az $H$ mátrix esetén hasonlóan járunk el annyi különbséggel, hogy a főátlóban meg kell hagynunk egy $1$-est.
 
